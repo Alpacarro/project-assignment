@@ -1,0 +1,16 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start FT Hardware Retrieval Lookup",
+      "type": "shell",
+      "command": "npm",
+      "args": ["--prefix", "server", "start"],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Export Hardware Data</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <a href="index.html"><img src="assets/adi-logo.png" alt="Analog Devices" class="logo" /></a>
+      <h1>WS/CSP Hardware Retrieval Lookup</h1>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="search.html">Search</a>
+      <a href="table.html">Table</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="export.html" class="active">Export</a>
+      <a href="analysis.html">Analysis</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="card" style="max-width: 1000px; margin: 0 auto;">
+      <h2>Export Hardware Data to CSV</h2>
+      
+      <div class="export-filters">
+        <div class="filter-section">
+          <label>Filter by Platform:</label>
+          <div class="facet-list">
+            <label>
+              <input type="checkbox" value="growth" id="platformGrowth" />
+              <span class="platform-tab platform-growth"></span>Growth
+            </label>
+            <label>
+              <input type="checkbox" value="legacy" id="platformLegacy" />
+              <span class="platform-tab platform-legacy"></span>Legacy
+            </label>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <label for="testerInput">Filter by Tester:</label>
+          <div class="combo">
+            <div class="combo-box" id="testerBox" role="combobox" aria-haspopup="listbox" aria-expanded="false">
+              <span id="testerChips" class="chips"></span>
+              <input type="text" id="testerInput" autocomplete="off" placeholder="All testers — type to search…" />
+            </div>
+            <ul class="combo-menu" id="testerMenu" role="listbox" aria-multiselectable="true" hidden></ul>
+          </div>
+          <div class="picker-actions">
+            <span class="muted">Leave empty to include all testers.</span>
+            <button type="button" class="link-btn" id="testerClear" hidden>Clear testers</button>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <label for="hwInput">Filter by Specific Hardware:</label>
+          <div class="combo" id="hwPicker" aria-expanded="false">
+            <input type="text" id="hwInput" class="combo-input" autocomplete="off"
+              placeholder="Type a barcode, name, type or tester — or paste a list of barcodes" />
+            <ul class="combo-menu" id="hwMenu" role="listbox" hidden></ul>
+          </div>
+          <p class="picker-message" id="hwMessage" hidden></p>
+          <div class="picker-actions">
+            <span class="muted"><span id="hwCount">0</span> hardware selected (leave empty to include all)</span>
+            <button type="button" class="link-btn" id="hwClear" hidden>Clear list</button>
+          </div>
+          <div class="picker-table" id="hwTableWrap" hidden>
+            <table>
+              <thead>
+                <tr><th>#</th><th>Barcode</th><th>Name</th><th>HW Type</th><th>Tester</th><th>Status</th><th>Location</th><th></th></tr>
+              </thead>
+              <tbody id="hwTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <label>Filter by Retrieval Location:</label>
+          <span class="muted">Counts only retrievals sent to these locations and leaves out hardware with none. Leave empty to include every location.</span>
+          <div id="txLocationFilter"></div>
+        </div>
+
+        <div class="filter-section">
+          <label for="minRetrievalCount">Minimum Retrieval Count:</label>
+          <input type="number" id="minRetrievalCount" value="0" min="0" placeholder="0" />
+        </div>
+
+        <div class="filter-section">
+          <label for="rankFrom">Rank From (most retrieved):</label>
+          <input type="number" id="rankFrom" value="0" min="0" placeholder="0" />
+        </div>
+
+        <div class="filter-section">
+          <label for="rankTo">Rank To (most retrieved):</label>
+          <input type="number" id="rankTo" placeholder="Leave empty for all" />
+        </div>
+      </div>
+
+      <div id="previewContainer" style="margin-top: 1.5rem; display: none;">
+        <h3>Preview (<span id="previewCount">0</span> records)</h3>
+        <table id="previewTable" style="width: 100%; font-size: 0.8rem;">
+          <thead>
+            <tr>
+              <th>Barcode</th>
+              <th>Name</th>
+              <th>HW Type</th>
+              <th>Tester</th>
+              <th>Retrievals (All Time)</th>
+            </tr>
+          </thead>
+          <tbody id="previewBody"></tbody>
+        </table>
+      </div>
+
+      <div class="export-actions">
+        <button id="previewBtn" class="action-btn">Preview</button>
+        <button id="exportBtn" class="action-btn" style="background: #16a34a;">📥 Export to CSV</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/export.js"></script>
+</body>
+</html>

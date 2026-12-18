@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Yearly Summary · Thailand HWC Hardware Accumulation</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/accu.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <a href="index.html"><img src="assets/adi-logo.png" alt="Analog Devices" class="logo" /></a>
+      <h1>Thailand HWC Hardware Accumulation</h1>
+    </div>
+    <nav id="mainNav"></nav>
+  </header>
+
+  <main class="wide">
+    <div id="syncProgress" class="sync-progress" hidden>
+      <div class="sync-progress-track"><div id="syncProgressFill" class="sync-progress-fill"></div></div>
+      <div id="syncProgressText" class="sync-progress-text"></div>
+    </div>
+    <p id="storeInfo" class="store-info"></p>
+
+    <div class="filter-bar">
+      <select id="fWsFt" data-filter="wsFt"></select>
+      <select id="fHwType" data-filter="hwType"></select>
+      <select id="fTester" data-filter="tester"></select>
+      <select id="fPlatform" data-filter="platform"></select>
+      <span class="spacer"></span>
+      <label class="muted">Chart from
+        <select id="fromYear"></select>
+      </label>
+      <label class="muted">Trend fitted on last
+        <select id="fitYears">
+          <option value="3">3 years</option>
+          <option value="5" selected>5 years</option>
+          <option value="7">7 years</option>
+          <option value="10">10 years</option>
+        </select>
+      </label>
+      <label class="muted">Forecast
+        <select id="horizon">
+          <option value="3" selected>3 years ahead</option>
+          <option value="5">5 years ahead</option>
+        </select>
+      </label>
+      <button id="refreshBtn" class="action-btn" type="button">🔄 Refresh</button>
+    </div>
+
+    <div id="stats" class="stat-grid"></div>
+
+    <div class="card">
+      <h2>Hardware entering Thailand HWC per year</h2>
+      <div id="chart" class="chart-wrap"><p class="muted">Loading...</p></div>
+      <div class="chart-legend">
+        <span><i style="background:#0284c7"></i>Added in year</span>
+        <span><i style="background:#94a3b8"></i>History start (existing stock)</span>
+        <span><i style="background:#7dd3fc"></i>Current year so far</span>
+        <span><i style="background:#c4b5fd"></i>Forecast added</span>
+        <span><i style="background:#f97316"></i>Cumulative (right axis)</span>
+        <span><i style="background:#a855f7"></i>Forecast cumulative</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Year by year</h2>
+      <div style="overflow-x:auto">
+        <table class="year-table" id="yearTable"></table>
+      </div>
+      <p class="note">
+        <b>History start:</b> the hardware log only has full records from January 2014, so every hardware that was
+        already in the HWC before then shows its earliest log in 2014. The 2014 figure (and earlier) is therefore the
+        starting stock, not hardware that actually arrived that year; it is excluded from the trend and the chart
+        starts at 2015 by default (change "Chart from" to include it).<br />
+        Counts include only hardware still registered at SITE = THAILAND, so hardware that has since been shipped out
+        or removed from the inventory is not counted in any year. The forecast is a straight-line trend fitted to the
+        selected number of complete years; the current year is never used for fitting because it is incomplete.
+      </p>
+    </div>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/summary.js"></script>
+</body>
+</html>

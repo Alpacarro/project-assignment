@@ -1,0 +1,93 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start HWC Project Planner",
+      "type": "shell",
+      "command": "npm",
+      "args": [
+        "start"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Start HWC Room Planner",
+      "type": "shell",
+      "command": "npm",
+      "args": [
+        "start"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}\\..\\hwc-room-planner"
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Start Hardware Retrieval Lookup",
+      "type": "shell",
+      "command": "npm",
+      "args": [
+        "--prefix",
+        "server",
+        "start"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}\\..\\hw-retrieval-lookup"
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Start WS Hardware Map",
+      "type": "shell",
+      "command": "npm",
+      "args": [
+        "exec",
+        "--",
+        "concurrently",
+        "-k",
+        "-n",
+        "api,web",
+        "node server\\index.js",
+        "npm run dev:web -- --host 127.0.0.1 --port 5173 --strictPort"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}\\..\\ws-hardware-map"
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Start FT Hardware Retrieval Lookup",
+      "type": "shell",
+      "command": "npm",
+      "args": [
+        "--prefix",
+        "server",
+        "start"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}\\..\\ft-retrieval-lookup"
+      },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Start all websites",
+      "dependsOn": [
+        "Start Hardware Retrieval Lookup",
+        "Start WS Hardware Map",
+        "Start HWC Room Planner",
+        "Start HWC Project Planner",
+        "Start FT Hardware Retrieval Lookup"
+      ],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    }
+  ]
+}

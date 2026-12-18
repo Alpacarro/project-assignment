@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Never in HWC · Thailand HWC Hardware Accumulation</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/accu.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <a href="index.html"><img src="assets/adi-logo.png" alt="Analog Devices" class="logo" /></a>
+      <h1>Thailand HWC Hardware Accumulation</h1>
+    </div>
+    <nav id="mainNav"></nav>
+  </header>
+
+  <main class="wide">
+    <div id="syncProgress" class="sync-progress" hidden>
+      <div class="sync-progress-track"><div id="syncProgressFill" class="sync-progress-fill"></div></div>
+      <div id="syncProgressText" class="sync-progress-text"></div>
+    </div>
+    <p id="storeInfo" class="store-info"></p>
+
+    <div id="nhStats" class="stat-grid"></div>
+
+    <div class="card">
+      <div class="filter-bar">
+        <h2 style="margin:0">WS/CSP hardware that never entered the HWC</h2>
+        <span id="nhSummary" class="muted"></span>
+        <span class="spacer"></span>
+        <div class="period-tabs" id="nhKinds" style="margin:0">
+          <button type="button" data-kind="all" class="active">All</button>
+          <button type="button" data-kind="outside_list">Operator not in list</button>
+          <button type="button" data-kind="no_hc_log">No HARDWARE CONTROL log</button>
+        </div>
+        <input id="nhSearch" type="text" placeholder="Search operator / location / barcode" style="max-width:300px" />
+      </div>
+
+      <div style="overflow-x:auto">
+        <table id="nhTable" class="op-table af-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Reason</th>
+              <th>Operator / first location</th>
+              <th>Details</th>
+              <th class="num">Hardware</th>
+              <th>First seen (years)</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody><tr><td colspan="7" class="muted">Loading...</td></tr></tbody>
+        </table>
+      </div>
+      <p class="note">
+        A WS or CSP hardware counts as entered when it has a log at a HARDWARE CONTROL location made by a name in the WS
+        hardware-control list (Operators tab: WS main location containing HARDWARE CONTROL or added by hand, not deleted),
+        or when it has an IN TRANSIT TO THAILAND log (then the transit rule dates it unless a listed HARDWARE CONTROL log
+        came first). With neither it is treated as <b>never entered / not stored in the HWC</b>: it has no entry date and is left
+        out of every entered-hardware count and forecast. <b>Operator not in list</b> groups hardware by the earliest
+        operator who logged it at HARDWARE CONTROL - <b>Add to list</b> counts that operator and dates all its hardware.
+        <b>No HARDWARE CONTROL log</b> groups hardware by the location of its first log. "First seen" is the date the
+        old transit/earliest-log rule would give, for reference only.
+      </p>
+    </div>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/history-dialog.js"></script>
+  <script src="js/never-hwc.js"></script>
+</body>
+</html>

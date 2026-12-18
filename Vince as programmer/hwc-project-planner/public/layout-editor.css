@@ -1,0 +1,27 @@
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.toolbar label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 6px 0; font-size: 12px; color: var(--muted); }
+.legend i { display: inline-block; width: 12px; height: 12px; margin-right: 4px; vertical-align: -1px; border: 1px solid #64748b; }
+#plan { display: block; width: 100%; min-width: 700px; height: auto; touch-action: none; user-select: none; background: #fff; }
+#plan.draw-mode, #plan.start-mode { cursor: crosshair; }
+#plan .placed { cursor: grab; }
+#plan .placed:hover rect.body { stroke: #0f172a; }
+#plan .placed.selected rect.body { stroke: #0284c7; fill: #38bdf8; fill-opacity: .55; }
+#plan .placed.multi rect.body { stroke: #7c3aed; fill: #a78bfa; fill-opacity: .55; }
+#plan .placed.problem rect.body { stroke: #dc2626; }
+#plan text { fill: #0f172a; font-weight: 700; pointer-events: none; paint-order: stroke; stroke: #fff; }
+#plan .route { fill: none; stroke: #0284c7; stroke-linejoin: round; stroke-linecap: round; pointer-events: none; }
+#plan .draft { fill: #38bdf844; stroke: #0284c7; stroke-dasharray: 60 40; pointer-events: none; }
+#plan .start { cursor: move; }
+.check-list { margin: 4px 0; padding-left: 20px; }
+.check-ok { color: #15803d; font-weight: 600; }
+.check-err { color: #b91c1c; }
+.check-warn { color: #b45309; }
+.cab-table { max-height: 420px; overflow: auto; border: 1px solid var(--line); border-radius: 6px; }
+.cab-table button.link { border: 0; padding: 0; background: none; color: var(--blue); text-decoration: underline; cursor: pointer; }
+.dims { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.dims label { margin: 4px 0 !important; }
+.row-buttons { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.cabinet-dialog .seg-choice .kind-cabinet input:checked + span { background: #16a34a; border-color: #16a34a; }
+.cabinet-dialog .seg-choice .kind-obstacle input:checked + span { background: #ea580c; border-color: #ea580c; }
+.cabinet-dialog .seg-choice .kind-unknown input:checked + span { background: #64748b; border-color: #64748b; }

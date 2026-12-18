@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Operators · Thailand HWC Hardware Accumulation</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/accu.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <a href="index.html"><img src="assets/adi-logo.png" alt="Analog Devices" class="logo" /></a>
+      <h1>Thailand HWC Hardware Accumulation</h1>
+    </div>
+    <nav id="mainNav"></nav>
+  </header>
+
+  <main class="wide">
+    <div id="opProgress" class="sync-progress" hidden>
+      <div class="sync-progress-track"><div id="opProgressFill" class="sync-progress-fill"></div></div>
+      <div id="opProgressText" class="sync-progress-text"></div>
+    </div>
+
+    <div class="card">
+      <div class="filter-bar">
+        <h2 style="margin:0">Operators in the log history</h2>
+        <span id="opSummary" class="muted"></span>
+        <span class="spacer"></span>
+        <div class="period-tabs" id="viewTabs" style="margin:0">
+          <button type="button" data-view="active" class="active">Names</button>
+          <button type="button" data-view="hidden">Deleted <span id="hiddenCount"></span></button>
+        </div>
+        <select id="typeFilter" title="Filter by hardware WS/FT type (number of names in brackets)"><option value="*">All WS/FT</option></select>
+        <select id="locFilter" title="Filter by main location (number of names in brackets)" style="max-width:260px"><option value="*">All locations</option></select>
+        <input id="opSearch" type="text" placeholder="Search name" style="max-width:260px" />
+        <button id="editBtn" type="button" class="action-btn">✏️ Edit</button>
+      </div>
+
+      <div id="editBar" class="edit-bar" hidden>
+        <span id="selCount">0 selected</span>
+        <button id="selAllBtn" type="button" class="secondary-btn">Select all shown</button>
+        <button id="selNoneBtn" type="button" class="secondary-btn">Clear selection</button>
+        <button id="bulkBtn" type="button" class="danger-btn" disabled>Delete selected</button>
+        <button id="includeBtn" type="button" class="action-btn" disabled title="Count these names' HARDWARE CONTROL logs as WS HWC entry, whatever their main location">Add to WS HC list</button>
+        <button id="excludeBtn" type="button" class="secondary-btn" disabled title="Undo a hand-added name (names counted because of their main location stay)">Remove hand-added</button>
+        <span class="muted">Deleting only hides names on this website; the hardware log database is not changed.</span>
+      </div>
+
+      <div style="overflow-x:auto">
+        <table id="opTable" class="op-table">
+          <thead>
+            <tr>
+              <th class="sel-col" hidden><input type="checkbox" id="selPage" aria-label="Select all shown" /></th>
+              <th data-sort="name">Operator</th>
+              <th data-sort="location" title="Location where this operator logged most often (share of their logs · number of other locations). Hover a cell for the breakdown.">Main location</th>
+              <th data-sort="logs" class="num">Log entries</th>
+              <th data-sort="hardware" class="num">Hardware</th>
+              <th data-sort="first">First seen</th>
+              <th data-sort="last" data-dir="desc">Last seen</th>
+              <th class="act-col" hidden></th>
+            </tr>
+          </thead>
+          <tbody><tr><td colspan="8" class="muted">Loading...</td></tr></tbody>
+        </table>
+      </div>
+      <p class="note">
+        Every operator name in the history log of hardware currently registered at SITE = THAILAND. Names that differ only
+        by extra spaces are merged. "Hardware" counts distinct hardware the operator logged. "Main location" is the
+        LOCATION the operator logged most often. The list is rebuilt
+        automatically once a day.
+      </p>
+    </div>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/operators.js"></script>
+</body>
+</html>

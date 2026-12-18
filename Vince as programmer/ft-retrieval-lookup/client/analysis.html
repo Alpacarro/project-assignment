@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Analysis</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <a href="index.html"><img src="assets/adi-logo.png" alt="Analog Devices" class="logo" /></a>
+      <h1>FT Hardware Retrieval Lookup</h1>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="search.html">Search</a>
+      <a href="table.html">Table</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="export.html">Export</a>
+      <a href="analysis.html" class="active">Analysis</a>
+    </nav>
+  </header>
+  <main>
+    <p class="muted">Pick an analysis to open.</p>
+    <div class="landing-grid">
+      <a class="card" href="analysis-tester.html">
+        <h2>Retrieval transactions by tester</h2>
+        <p>How many retrievals happened on each tester system, with each tester's share of the total.</p>
+      </a>
+      <a class="card" href="analysis-hwtype.html">
+        <h2>Retrieval transactions by hardware type</h2>
+        <p>How many retrievals happened for each hardware type, with each type's share of the total.</p>
+      </a>
+      <a class="card" href="analysis-timeline.html">
+        <h2>Retrieval transactions over time</h2>
+        <p>Daily retrieval activity: summary statistics and a chart with a selectable time range.</p>
+      </a>
+      <a class="card" href="analysis-time-of-day.html">
+        <h2>Transaction time of day</h2>
+        <p>What hours retrievals and returns happen, for today or averaged over week, month, quarter and year.</p>
+      </a>
+    </div>
+  </main>
+
+  <script src="js/common.js"></script>
+</body>
+</html>

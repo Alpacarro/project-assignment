@@ -1,0 +1,15 @@
+{
+  "name": "hwc-room-planner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "New Hardware Control room planner: size classification, OSHA/NIOSH-safe shelf profiles and frequency/family slotting for WS1-WS80.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
+

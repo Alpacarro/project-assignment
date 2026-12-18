@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Room layout editor · HWC Planner</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="current-room.css">
+  <link rel="stylesheet" href="layout-editor.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <a class="btn back" id="backLink" href="./">← Project</a>
+      <div><h1 id="title">Room layout editor</h1><div class="sub" id="sub">Loading…</div></div>
+    </div>
+    <div class="actions">
+      <button id="undo" disabled title="Undo the last change (Ctrl+Z)">Undo</button>
+      <button id="download">Download layout</button>
+      <button id="save" class="primary" disabled>Save to project</button>
+    </div>
+  </header>
+  <main>
+    <div id="message" aria-live="polite"></div>
+    <section class="card">
+      <div class="toolbar">
+        <button id="selectMode" class="primary" title="Click to identify; drag to move; Ctrl + click to select several">Select / move</button>
+        <button id="drawMode" title="Drag a rectangle to add a cabinet or obstacle">Draw outline</button>
+        <button id="startMode" title="Click on the floor to set where every walk starts">Set start point</button>
+        <label><input id="showLabels" type="checkbox" checked> Names</label>
+        <label><input id="showRoute" type="checkbox" checked> Walking route of the selected cabinet</label>
+        <label>Snap <select id="snap"><option value="1">1 mm</option><option value="10" selected>10 mm</option><option value="50">50 mm</option><option value="100">100 mm</option></select></label>
+        <label>Zoom <input id="zoom" type="range" min="100" max="400" step="25" value="100"> <span id="zoomValue">100%</span></label>
+      </div>
+      <p id="hint" class="muted"></p>
+      <div class="legend"><span><i style="background:#22c55e"></i>Assignable cabinet (placed)</span><span><i style="background:#93c5fd"></i>Cabinet in a shelving block</span><span><i style="background:#fdba74"></i>Obstacle</span><span><i style="background:#cbd5e1"></i>Unidentified (obstacle)</span><span><i style="background:#94a3b8"></i>Wall / not part of the space</span><span><i style="background:#b91c1c"></i>Start point</span><span>Dark edge: side the cabinet is opened from</span></div>
+      <div id="selectionBar" class="selection-bar" hidden></div>
+      <div class="drawing-scroll"><svg id="plan" role="img" aria-label="Room layout with editable outlines"></svg></div>
+      <p id="pointer" class="muted"></p>
+    </section>
+    <section class="card"><h2>Check</h2><div id="check"></div></section>
+    <section class="card"><h2>Assignable cabinets</h2><div id="list"></div></section>
+  </main>
+  <dialog id="outlineDialog" class="cabinet-dialog" aria-labelledby="outlineTitle"></dialog>
+  <dialog id="bulkDialog" class="cabinet-dialog" aria-labelledby="bulkTitle"></dialog>
+  <datalist id="cabinetNames"></datalist>
+  <div class="toast" id="toast" hidden></div>
+  <script type="module" src="layout-editor.js"></script>
+</body>
+</html>

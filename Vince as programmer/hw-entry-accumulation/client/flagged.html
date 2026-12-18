@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Flagged Hardware · Thailand HWC Hardware Accumulation</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/accu.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <a href="index.html"><img src="assets/adi-logo.png" alt="Analog Devices" class="logo" /></a>
+      <h1>Thailand HWC Hardware Accumulation</h1>
+    </div>
+    <nav id="mainNav"></nav>
+  </header>
+
+  <main class="wide">
+    <div id="syncProgress" class="sync-progress" hidden>
+      <div class="sync-progress-track"><div id="syncProgressFill" class="sync-progress-fill"></div></div>
+      <div id="syncProgressText" class="sync-progress-text"></div>
+    </div>
+    <p id="storeInfo" class="store-info"></p>
+
+    <div class="card">
+      <div class="filter-bar">
+        <h2 style="margin:0">🚩 Flagged for review</h2>
+        <span id="flagSummary" class="muted"></span>
+        <span class="spacer"></span>
+        <input id="flagSearch" type="text" placeholder="Search barcode / name / note" style="max-width:320px" />
+      </div>
+      <div style="overflow-x:auto">
+        <table id="flagTable">
+          <thead>
+            <tr>
+              <th>Barcode</th><th>Name</th><th>Hardware Type</th><th>Tester</th><th>Case / Size</th>
+              <th>Entered HWC</th><th>How determined</th><th>Note</th><th>Flagged</th><th></th>
+            </tr>
+          </thead>
+          <tbody><tr><td colspan="10" class="muted">Loading...</td></tr></tbody>
+        </table>
+      </div>
+      <p class="note">
+        Click a row to open its full log history and edit the note. "Changed" means the entry date or method is different
+        from when it was flagged, e.g. because new history arrived or the logic was updated. WS/CSP hardware that never
+        entered the HWC is listed on the <a href="never-hwc.html">Never in HWC</a> tab.
+      </p>
+    </div>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/history-dialog.js"></script>
+  <script src="js/flagged.js"></script>
+</body>
+</html>

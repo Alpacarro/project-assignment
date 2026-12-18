@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HWC Room Planner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="logo">HWC</div>
+      <div>
+        <h1>New Hardware Control Room Planner</h1>
+        <div class="sub" id="dataStatus">Loading…</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="btnRefresh" title="Re-read Hardware Map + Retrieval Lookup">Refresh data</button>
+      <button id="btnSettings">Settings</button>
+      <button id="btnExport" class="primary">Export CSV</button>
+    </div>
+  </header>
+  <nav class="tabs" id="tabs">
+    <button data-tab="floor" class="active">Floor plan</button>
+    <button data-tab="classes">1 · Size classes</button>
+    <button data-tab="lifting">2 · Lifting &amp; shelves</button>
+    <button data-tab="capacity">3 · Capacity</button>
+    <button data-tab="algorithms">4 · Algorithms</button>
+    <button data-tab="find">Find item</button>
+  </nav>
+  <main id="main"><p class="muted pad">Loading data…</p></main>
+  <dialog id="settings"></dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

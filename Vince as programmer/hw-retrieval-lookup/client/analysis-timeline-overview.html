@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Retrievals over time - Overview</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <a href="index.html"><img src="assets/adi-logo.png" alt="Analog Devices" class="logo" /></a>
+      <h1>WS/CSP Hardware Retrieval Lookup</h1>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="search.html">Search</a>
+      <a href="table.html">Table</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="export.html">Export</a>
+      <a href="analysis.html" class="active">Analysis</a>
+    </nav>
+  </header>
+  <main>
+    <p><a href="analysis-timeline.html" class="back-link">&larr; Back to retrievals over time</a></p>
+    <div class="card">
+      <div class="analysis-header">
+        <div>
+          <h2>Overview</h2>
+          <p class="muted">Daily retrieval statistics for the selected period.</p>
+        </div>
+        <button id="refreshBtn">Refresh</button>
+      </div>
+      <div class="period-tabs" id="rangeTabs">
+        <button data-range="last_7_days">Last 7 days</button>
+        <button data-range="last_30_days">Last 30 days</button>
+        <button data-range="last_90_days">Last 90 days</button>
+        <button data-range="last_12_months">Last 12 months</button>
+        <button data-range="all_time" class="active">All time</button>
+      </div>
+      <p class="muted" id="metaInfo"></p>
+      <div id="syncProgress" class="sync-progress" hidden>
+        <div class="sync-progress-track"><div class="sync-progress-fill" id="syncProgressFill"></div></div>
+        <p class="muted" id="syncProgressText"></p>
+      </div>
+      <div id="statGrid" class="stat-grid"></div>
+      <h3>Average per weekday</h3>
+      <div id="weekdayChart" class="bar-chart"></div>
+    </div>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/analysis-timeline-overview.js"></script>
+</body>
+</html>

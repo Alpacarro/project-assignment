@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Thailand HWC Hardware Accumulation</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/accu.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <a href="index.html"><img src="assets/adi-logo.png" alt="Analog Devices" class="logo" /></a>
+      <h1>Thailand HWC Hardware Accumulation</h1>
+    </div>
+    <nav id="mainNav"></nav>
+  </header>
+
+  <main class="wide">
+    <div id="syncProgress" class="sync-progress" hidden>
+      <div class="sync-progress-track"><div id="syncProgressFill" class="sync-progress-fill"></div></div>
+      <div id="syncProgressText" class="sync-progress-text"></div>
+    </div>
+    <p id="storeInfo" class="store-info"></p>
+
+    <div class="card">
+      <div class="filter-bar">
+        <input id="quickSearch" type="text" placeholder="Search barcode / name / type / tester / location / case" />
+        <select id="fWsFt" data-filter="wsFt"></select>
+        <select id="fHwType" data-filter="hwType"></select>
+        <select id="fTester" data-filter="tester"></select>
+        <select id="fPlatform" data-filter="platform"></select>
+        <select id="fYear" data-filter="year"></select>
+        <select id="fMethod" data-filter="method"></select>
+        <select id="fSize" data-filter="sizeCategory"></select>
+        <select id="fCase" data-filter="caseName"></select>
+        <select id="fBasis" data-filter="caseBasis"></select>
+        <label class="check-label"><input type="checkbox" id="flaggedOnly" /> 🚩 Flagged only</label>
+        <button id="clearBtn" type="button">Clear</button>
+        <button id="refreshBtn" class="action-btn" type="button" title="Rescan hardware history changed since the last update, and reload case data">🔄 Refresh</button>
+      </div>
+
+      <div class="toolbar">
+        <span id="resultInfo" class="muted"></span>
+      </div>
+
+      <div style="overflow-x:auto">
+        <table id="hwTable">
+          <thead>
+            <tr>
+              <th title="Flag hardware where the entry-date logic looks wrong">Flag</th>
+              <th data-sort="barcode">Barcode</th>
+              <th data-sort="name">Name</th>
+              <th data-sort="hwType">Hardware Type</th>
+              <th data-sort="tester">Tester</th>
+              <th data-sort="wsFt">WS/FT</th>
+              <th data-sort="stat">Status</th>
+              <th data-sort="location">Current Location</th>
+              <th data-sort="caseName">Case / Size</th>
+              <th data-sort="entry" data-dir="desc">Entered HWC</th>
+              <th data-sort="method">How determined</th>
+              <th data-sort="logCount">Logs</th>
+            </tr>
+          </thead>
+          <tbody><tr><td colspan="12" class="muted">Loading...</td></tr></tbody>
+        </table>
+      </div>
+
+      <div class="pagination">
+        <button id="prevBtn" type="button">‹ Prev</button>
+        <span id="pageInfo" class="muted"></span>
+        <button id="nextBtn" type="button">Next ›</button>
+        <select id="pageSize">
+          <option value="50">50 / page</option>
+          <option value="100">100 / page</option>
+          <option value="250">250 / page</option>
+        </select>
+      </div>
+    </div>
+
+    <p class="note">
+      Entry date = the first log after an <b>IN TRANSIT TO THAILAND</b> log (including its "- CORRELATION" / "- RELEASED"
+      variants). Hardware that never had that log uses its earliest history log. <b>WS and CSP hardware</b> instead use their first
+      log at a location containing <b>HARDWARE CONTROL</b> made by an operator whose WS main location is hardware control
+      (see the <a href="operators.html">Operators</a> tab, including names added by hand), when that log comes before
+      its first IN TRANSIT TO THAILAND log; otherwise the transit rule above applies. WS/CSP hardware with neither is counted
+      as <b>never entered the HWC</b> and left out of the entered counts (see
+      <a href="never-hwc.html">Never in HWC</a>). Times are shown in Thailand time.
+      Click 🏳 to flag hardware where this looks wrong; review flagged hardware on the <a href="flagged.html">Flagged</a> tab.
+      Case / size marked <i>est.</i> is estimated from measured hardware of the same type and tester.
+    </p>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/history-dialog.js"></script>
+  <script src="js/list.js"></script>
+</body>
+</html>

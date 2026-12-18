@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" role="img" aria-labelledby="title description">
+  <title id="title">Frequency cabinet assignment — section 03</title>
+  <desc id="description">Section 03 only: rank shelf groups and cabinets by demand and access cost, then assign each group if constraints are satisfied.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      text { font-family: Inter, "Segoe UI", Arial, sans-serif; fill: #172033; }
+      .title { font-size: 34px; font-weight: 750; letter-spacing: -0.5px; }
+      .subtitle { font-size: 17px; fill: #64748b; }
+      .zone { fill: #eff8f0; stroke: #cde8d0; stroke-width: 1.5; }
+      .zone-title { font-size: 17px; font-weight: 750; letter-spacing: 0.8px; fill: #326b3c; }
+      .step { fill: #fff; stroke: #3b6fb6; stroke-width: 2.5; }
+      .decision { fill: #fff7db; stroke: #d49800; stroke-width: 2.5; }
+      .commit { fill: #e8f5e9; stroke: #24854b; stroke-width: 2.5; }
+      .retry { fill: #fff7e6; stroke: #cf8b00; stroke-width: 2.5; }
+      .node-text { font-size: 21px; }
+      .decision-text { font-size: 20px; font-weight: 700; }
+      .strong { font-weight: 750; }
+      .connector { fill: none; stroke: #475569; stroke-width: 3; stroke-linecap: square; stroke-linejoin: miter; marker-end: url(#arrow); }
+      .loop { fill: none; stroke: #64748b; stroke-width: 2.75; stroke-linecap: square; stroke-linejoin: miter; marker-end: url(#arrow); }
+      .tag { fill: #fff; stroke: #e2e8f0; stroke-width: 1; }
+      .tag-text { font-size: 14px; font-weight: 750; text-anchor: middle; }
+      .footnote { font-size: 14px; fill: #64748b; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="1000" fill="#f8fafc"/>
+  <text class="title" x="600" y="58" text-anchor="middle">Frequency cabinet assignment</text>
+  <text class="subtitle" x="600" y="88" text-anchor="middle">Section 03 · placing higher-demand groups in lower-cost cabinets</text>
+
+  <rect class="zone" x="40" y="120" width="1120" height="820" rx="22"/>
+  <circle cx="80" cy="164" r="18" fill="#3c7b46"/>
+  <text x="80" y="169" fill="#fff" font-size="14" font-weight="750" text-anchor="middle">03</text>
+  <text class="zone-title" x="112" y="170">FREQUENCY CABINET ASSIGNMENT</text>
+
+  <path class="connector" d="M600 310 V350"/>
+  <path class="connector" d="M600 440 V480"/>
+  <path class="connector" d="M600 580 V610"/>
+  <path class="connector" d="M280 660 V770 H300 V810"/>
+  <path class="connector" d="M920 660 V770 H900 V810"/>
+  <path class="loop" d="M1130 865 H1145 V530 H900"/>
+
+  <rect class="step" x="300" y="220" width="600" height="90" rx="14"/>
+  <circle cx="335" cy="265" r="17" fill="#dbeafe"/>
+  <text x="335" y="270" fill="#1d4f91" font-size="15" font-weight="750" text-anchor="middle">1</text>
+  <text class="node-text" x="610" y="260" text-anchor="middle">Aggregate retrieval demand for each shelf group</text>
+
+  <rect class="step" x="300" y="350" width="600" height="90" rx="14"/>
+  <circle cx="335" cy="395" r="17" fill="#dbeafe"/>
+  <text x="335" y="400" fill="#1d4f91" font-size="15" font-weight="750" text-anchor="middle">2</text>
+  <text class="node-text" x="610" y="385" text-anchor="middle">
+    <tspan x="610">Order feasible cabinets by modeled access cost:</tspan>
+    <tspan x="610" dy="27">walking + carriage movement + pick time</tspan>
+  </text>
+
+  <rect class="step" x="300" y="480" width="600" height="100" rx="14" fill="#f0fdf4" stroke="#4d9b5b"/>
+  <circle cx="335" cy="530" r="17" fill="#dcfce7"/>
+  <text x="335" y="535" fill="#217447" font-size="15" font-weight="750" text-anchor="middle">3</text>
+  <text class="node-text" x="610" y="522" text-anchor="middle">
+    <tspan x="610">Assign the highest-demand remaining feasible group</tspan>
+    <tspan x="610" dy="27">to the lowest-cost feasible cabinet</tspan>
+  </text>
+
+  <path class="decision" d="M600 610 L920 660 L600 710 L280 660 Z"/>
+  <text class="decision-text" x="600" y="655" text-anchor="middle">
+    <tspan x="600">Do cabinet and shelf placement pass</tspan>
+    <tspan x="600" dy="25">all active constraints?</tspan>
+  </text>
+
+  <rect class="tag" x="204" y="710" width="52" height="28" rx="14"/>
+  <text class="tag-text" x="230" y="729" fill="#217447">YES</text>
+  <rect class="tag" x="944" y="710" width="52" height="28" rx="14"/>
+  <text class="tag-text" x="970" y="729" fill="#a86a00">NO</text>
+
+  <rect class="commit" x="70" y="810" width="460" height="100" rx="16"/>
+  <text class="node-text" x="300" y="850" text-anchor="middle">
+    <tspan class="strong" x="300">COMMIT · Hardware A inherits its</tspan>
+    <tspan x="300" dy="28">group's cabinet, shelf and x-y position</tspan>
+  </text>
+
+  <rect class="retry" x="670" y="810" width="460" height="100" rx="16"/>
+  <text class="node-text" x="900" y="850" text-anchor="middle">
+    <tspan x="900">Try the next feasible cabinet</tspan>
+    <tspan x="900" dy="28">or shelf option</tspan>
+  </text>
+
+  <rect class="tag" x="1000" y="584" width="120" height="28" rx="14"/>
+  <text class="tag-text" x="1060" y="603" fill="#475569">RETRY LOOP</text>
+  <text class="footnote" x="600" y="970" text-anchor="middle">Illustrative path · choices remain subject to fit, capacity and active constraints</text>
+</svg>

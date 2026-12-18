@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Hardware Retrieval Lookup</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <a href="index.html"><img src="assets/adi-logo.png" alt="Analog Devices" class="logo" /></a>
+      <h1>WS/CSP Hardware Retrieval Lookup</h1>
+    </div>
+    <nav>
+      <a href="index.html" class="active">Home</a>
+      <a href="search.html">Search</a>
+      <a href="table.html">Table</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="export.html">Export</a>
+      <a href="analysis.html">Analysis</a>
+    </nav>
+  </header>
+  <main>
+    <p id="dashboardLoading" class="muted">Loading dashboard…</p>
+
+    <div id="statsContainer" class="stats-container" style="display: none;">
+      <div class="stats-row">
+        <div class="stat-card">
+          <h3>Today</h3>
+          <div class="stat-grid">
+            <div>
+              <div class="stat-value" id="todayRetrievals">—</div>
+              <div class="stat-label">Retrievals</div>
+            </div>
+            <div>
+              <div class="stat-value" id="todayReturns">—</div>
+              <div class="stat-label">Returns</div>
+            </div>
+            <div>
+              <div class="stat-value" id="todayTotal">—</div>
+              <div class="stat-label">Total</div>
+            </div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <h3>Avg per active day</h3>
+          <div class="stat-grid">
+            <div>
+              <div class="stat-value" id="avgWeek">—</div>
+              <div class="stat-label">Last Week</div>
+            </div>
+            <div>
+              <div class="stat-value" id="avgMonth">—</div>
+              <div class="stat-label">Last Month</div>
+            </div>
+            <div>
+              <div class="stat-value" id="avgQuarter">—</div>
+              <div class="stat-label">Last Quarter</div>
+            </div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <h3>Last Activity</h3>
+          <div style="padding: 10px 0;">
+            <div id="lastActivity" style="font-size: 0.9em; color: #666;">Loading...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <details id="todayContainer" class="card collapsible-card" style="display: none;" open>
+      <summary>
+        <span class="collapsible-title">Today's Transactions</span>
+        <span class="muted" id="todayCount"></span>
+      </summary>
+      <div class="collapsible-body">
+        <div class="period-tabs" id="todayViewTabs">
+          <button data-view="all" class="active">All</button>
+          <button data-view="retrieve">Retrieve</button>
+          <button data-view="return">Return</button>
+        </div>
+        <table id="todayTable">
+          <thead>
+            <tr>
+              <th class="row-num">#</th>
+              <th>Time</th>
+              <th>Barcode</th>
+              <th>Name</th>
+              <th>Hardware Type</th>
+              <th>Tester</th>
+              <th>Type</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+
+    <div id="chartContainer" style="display: none; margin: 30px 0;">
+      <h2>Transaction Trend (Past Year)</h2>
+      <div style="position: relative; height: 300px;">
+        <canvas id="trendChart"></canvas>
+      </div>
+    </div>
+
+    <div class="landing-grid">
+      <a class="card" href="search.html">
+        <h2>Search</h2>
+      </a>
+      <a class="card" href="table.html">
+        <h2>Browse hardware</h2>
+      </a>
+      <a class="card" href="transactions.html">
+        <h2>Transactions</h2>
+      </a>
+      <a class="card" href="export.html">
+        <h2>Export</h2>
+      </a>
+      <a class="card" href="analysis.html">
+        <h2>Analysis</h2>
+      </a>
+      <a class="card" href="analysis-time-of-day.html">
+        <h2>Time of day</h2>
+      </a>
+    </div>
+  </main>
+  <script src="js/common.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

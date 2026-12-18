@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Transaction Time of Day</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <a href="index.html"><img src="assets/adi-logo.png" alt="Analog Devices" class="logo" /></a>
+      <h1>FT Hardware Retrieval Lookup</h1>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="search.html">Search</a>
+      <a href="table.html">Table</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="export.html">Export</a>
+      <a href="analysis.html" class="active">Analysis</a>
+    </nav>
+  </header>
+  <main>
+    <h2>Transaction Time of Day</h2>
+
+    <div id="syncProgress" class="sync-progress" hidden>
+      <div class="sync-progress-track">
+        <div id="syncProgressFill" class="sync-progress-fill"></div>
+      </div>
+      <div id="syncProgressText" class="sync-progress-text"></div>
+    </div>
+
+    <div class="period-tabs" id="periodTabs">
+      <button data-period="today" class="active">Today</button>
+      <button data-period="week">Week avg</button>
+      <button data-period="month">Month avg</button>
+      <button data-period="quarter">Quarter avg</button>
+      <button data-period="year">Year avg</button>
+    </div>
+
+    <div class="stat-grid" id="todStats"></div>
+
+    <div class="card">
+      <div style="position: relative; height: 340px;">
+        <canvas id="todChart"></canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">Insights</h3>
+      <ul id="todInsights" class="muted"></ul>
+    </div>
+  </main>
+  <script src="js/common.js"></script>
+  <script src="js/analysis-time-of-day.js"></script>
+</body>
+</html>

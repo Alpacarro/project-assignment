@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HWC Planner · Projects</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    // Old links used index.html#project=<id>; send them to the project's own workspace.
+    (function () {
+      var m = /[#&]project=([^&]+)/.exec(location.hash);
+      if (m) location.replace('project.html?id=' + m[1]);
+    })();
+  </script>
+</head>
+<body class="home">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">HWC</div>
+      <div>
+        <h1>Hardware Control Room Planner</h1>
+        <div class="sub" id="homeStatus">Loading projects…</div>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="btn" href="current-room.html">Current room mapping</a> <a class="btn" href="current-kpi.html">Current room KPI</a>
+      <button id="btnNewProject" class="primary">+ New project</button>
+      <button id="btnHelp" class="help-button" title="How to use the planner" aria-label="Help">?</button>
+    </div>
+  </header>
+  <main>
+    <div class="home-toolbar">
+      <input id="homeSearch" type="search" placeholder="Filter projects by name, description or source cabinets…">
+      <span class="muted" id="homeCount"></span>
+    </div>
+    <div class="project-grid" id="projectGrid"><p class="muted">Loading…</p></div>
+  </main>
+  <div class="toast" id="toast" hidden></div>
+  <dialog id="projectDlg"></dialog>
+  <dialog id="helpDlg"></dialog>
+  <script type="module" src="home.js"></script>
+</body>
+</html>

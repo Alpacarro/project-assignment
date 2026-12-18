@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Current room KPI · HWC Planner</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="current-room.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <a class="btn back" href="./">← All projects</a>
+      <div><h1>Current room KPI</h1><div class="sub" id="status">Loading…</div></div>
+    </div>
+    <div class="actions">
+      <a class="btn" href="current-room.html">Edit room map</a>
+      <button id="exportCsv">Export CSV</button>
+    </div>
+  </header>
+  <main>
+    <div id="message" aria-live="polite"></div>
+    <section class="card">
+      <h2>Parameters</h2>
+      <form id="params" class="form kpi-params">
+        <label>Parameters and status filter from project<select name="project"></select></label>
+        <label>Floor plan<select name="plan">
+          <option value="map">Current room mapping (this browser)</option><option value="layout">Room layout of the selected project</option>
+        </select></label>
+        <label>Carriage move time, mobile cabinets (s per carriage)<input type="number" name="moveSec" min="0" step="any" required></label>
+        <label>Start and end of each trip<select name="desk">
+          <option value="nearest">Nearer work desk</option><option value="0">Left work desk</option><option value="1">Right work desk</option><option value="average">Average of both desks</option>
+        </select></label>
+        <label>Walking speed (m/s)<input type="number" name="walk" min="0.1" max="5" step="any" required></label>
+        <label>Picking time at the cabinet (s)<input type="number" name="pick" min="0" step="any" required></label>
+        <label>Put-back time at the cabinet (s)<input type="number" name="putBack" min="0" step="any" required></label>
+        <label>Operator height (cm)<input type="number" name="stature" min="120" max="220" step="any" required></label>
+        <label>Vertical time (s per cm of hand height away from the elbow)<input type="number" name="vertical" min="0" step="any" required></label>
+        <label>Step height (cm)<input type="number" name="stepCm" min="0" step="any" required></label>
+        <label>Extra time when the step is needed (s)<input type="number" name="stairSec" min="0" step="any" required></label>
+        <label>Extra time for a lift assist (s)<input type="number" name="assistSec" min="0" step="any" required></label>
+        <label>Cabinet height when no dimensions are supplied (mm)<input type="number" name="height" min="100" step="1" required></label>
+        <label class="chk"><input type="checkbox" name="heightRules" checked> Shelf height: reach, step and lift-assist rules of the new room</label>
+        <label class="chk"><input type="checkbox" name="fitLevels" checked> Build the shelf levels from the floor: each level's opening fits its tallest measured box + 50 mm (otherwise evenly spaced)</label>
+        <label class="chk"><input type="checkbox" name="partition" checked> Wall between the desks and the room (opening at the top of the right-hand walkway)</label>
+        <fieldset class="levels"><legend>Shelf levels of the existing cabinets</legend>
+          <div id="levels"></div>
+          <button type="button" id="resetLevels">Reset to defaults</button>
+        </fieldset>
+      </form>
+    </section>
+    <div id="results"><p class="muted pad">Loading the room map and hardware data…</p></div>
+  </main>
+  <script type="module" src="current-kpi-page.js"></script>
+</body>
+</html>

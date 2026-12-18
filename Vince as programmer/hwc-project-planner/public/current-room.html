@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Current room mapping · HWC Planner</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="current-room.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <a class="btn back" href="./">← All projects</a>
+      <div><h1>Current room mapping</h1></div>
+    </div>
+    <div class="actions">
+      <a class="btn" href="current-kpi.html">Current room KPI →</a>
+      <button id="exportMap">Export map</button>
+      <label class="import-button">Import map <input id="importMap" type="file" accept=".json,application/json"></label>
+    </div>
+  </header>
+  <main>
+    <div id="message" aria-live="polite"></div>
+    <div class="current-room">
+      <section class="card" aria-labelledby="drawingTitle">
+        <h2 id="drawingTitle">Room drawing</h2>
+        <div class="toolbar">
+          <button id="selectMode" class="primary">Select existing</button>
+          <button id="drawMode">Draw cabinet / obstacle</button>
+          <button id="addTraced" title="Add outlines traced from the PDF that are not on the map yet; identifications already made are kept">Add traced outlines</button>
+          <label><input id="showLabels" type="checkbox" checked> Show names</label>
+          <label>Zoom <input id="zoom" type="range" min="100" max="300" step="25" value="100"> <span id="zoomValue">100%</span></label>
+        </div>
+        <p id="drawingHint" class="muted"></p>
+        <div class="legend"><span><i style="background:#22c55e"></i>Wafer Sort</span><span><i style="background:#fb923c"></i>Other department / obstacle</span><span><i style="background:#cbd5e1"></i>Unidentified</span><span><i style="background:#38bdf8"></i>Selected</span><span>Dashed line: double cabinet</span></div>
+        <div id="selectionBar" class="selection-bar" hidden></div>
+        <div class="drawing-scroll"><svg id="drawing" viewBox="0 0 1440 1248" role="img" aria-label="Current room drawing with selectable cabinet outlines"></svg></div>
+      </section>
+    </div>
+    <section class="card"><h2>Marked cabinets and obstacles</h2><div id="summary"></div><div id="cabinetList"></div></section>
+  </main>
+  <dialog id="cabinetDialog" class="cabinet-dialog" aria-labelledby="editorTitle">
+    <div id="editor"></div>
+    <div id="inventory"></div>
+  </dialog>
+  <dialog id="bulkDialog" class="cabinet-dialog" aria-labelledby="bulkTitle"></dialog>
+  <datalist id="cabinetNames"></datalist>
+  <script type="module" src="current-room.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" role="img" aria-labelledby="title description">
+  <title id="title">Space-oriented cabinet assignment — section 03</title>
+  <desc id="description">Section 03 only: order units by needed opening and width, put each unit on the existing shelf with the least spare headroom and tightest gap (same case type and family on ties), otherwise open a new shelf, then stack shelves into cabinets and give each stack the shallowest free cabinet that fits.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      text { font-family: Inter, "Segoe UI", Arial, sans-serif; fill: #172033; }
+      .title { font-size: 34px; font-weight: 750; letter-spacing: -0.5px; }
+      .subtitle { font-size: 17px; fill: #64748b; }
+      .zone { fill: #f0fdfa; stroke: #99f6e4; stroke-width: 1.5; }
+      .zone-title { font-size: 17px; font-weight: 750; letter-spacing: 0.8px; fill: #0f766e; }
+      .step { fill: #fff; stroke: #0f766e; stroke-width: 2.5; }
+      .decision { fill: #fff7db; stroke: #d49800; stroke-width: 2.5; }
+      .commit { fill: #e8f5e9; stroke: #24854b; stroke-width: 2.5; }
+      .retry { fill: #fff7e6; stroke: #cf8b00; stroke-width: 2.5; }
+      .node-text { font-size: 21px; }
+      .decision-text { font-size: 20px; font-weight: 700; }
+      .strong { font-weight: 750; }
+      .connector { fill: none; stroke: #475569; stroke-width: 3; stroke-linecap: square; stroke-linejoin: miter; marker-end: url(#arrow); }
+      .loop { fill: none; stroke: #64748b; stroke-width: 2.75; stroke-linecap: square; stroke-linejoin: miter; marker-end: url(#arrow); }
+      .loop-join { fill: none; stroke: #64748b; stroke-width: 2.75; stroke-linecap: square; }
+      .tag { fill: #fff; stroke: #e2e8f0; stroke-width: 1; }
+      .tag-text { font-size: 14px; font-weight: 750; text-anchor: middle; }
+      .footnote { font-size: 14px; fill: #64748b; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="1000" fill="#f8fafc"/>
+  <text class="title" x="600" y="58" text-anchor="middle">Space-oriented cabinet assignment</text>
+  <text class="subtitle" x="600" y="88" text-anchor="middle">Section 03 · least wasted shelf space; same case type and family together where it costs no space</text>
+
+  <rect class="zone" x="40" y="120" width="1120" height="810" rx="22"/>
+  <circle cx="80" cy="164" r="18" fill="#0f766e"/>
+  <text x="80" y="169" style="fill:#fff" font-size="14" font-weight="750" text-anchor="middle">03</text>
+  <text class="zone-title" x="112" y="170">SPACE-ORIENTED ASSIGNMENT · RETRIEVAL SCORE NOT USED</text>
+
+  <path class="connector" d="M600 280 V306"/>
+  <path class="connector" d="M600 396 V416"/>
+  <path class="connector" d="M320 470 V566"/>
+  <path class="connector" d="M880 470 V566"/>
+  <path class="loop" d="M320 666 V700 H1130 V351 H906"/>
+  <path class="loop-join" d="M880 666 V700"/>
+  <path class="connector" d="M300 351 H75 V800 H296"/>
+
+  <rect class="step" x="300" y="196" width="600" height="84" rx="14"/>
+  <circle cx="335" cy="238" r="17" fill="#ccfbf1"/>
+  <text x="335" y="243" fill="#0f766e" font-size="15" font-weight="750" text-anchor="middle">1</text>
+  <text class="node-text" x="615" y="230" text-anchor="middle">
+    <tspan x="615">Order units by the opening they need (tallest first),</tspan>
+    <tspan x="615" dy="27">then widest face, case type and family</tspan>
+  </text>
+
+  <rect class="step" x="300" y="306" width="600" height="90" rx="14"/>
+  <circle cx="335" cy="351" r="17" fill="#ccfbf1"/>
+  <text x="335" y="356" fill="#0f766e" font-size="15" font-weight="750" text-anchor="middle">2</text>
+  <text class="node-text" x="615" y="343" text-anchor="middle">
+    <tspan x="615">Take the next unit; find shelves that still fit it</tspan>
+    <tspan x="615" dy="27">(opening, floor space, depth, reach and lifting)</tspan>
+  </text>
+
+  <path class="decision" d="M600 416 L880 470 L600 524 L320 470 Z"/>
+  <text class="decision-text" x="600" y="465" text-anchor="middle">
+    <tspan x="600">Does an existing shelf</tspan>
+    <tspan x="600" dy="25">still fit the unit?</tspan>
+  </text>
+
+  <rect class="tag" x="250" y="500" width="52" height="28" rx="14"/>
+  <text class="tag-text" x="276" y="519" fill="#217447">YES</text>
+  <rect class="tag" x="898" y="500" width="52" height="28" rx="14"/>
+  <text class="tag-text" x="924" y="519" fill="#a86a00">NO</text>
+
+  <rect class="commit" x="100" y="566" width="440" height="100" rx="16"/>
+  <text class="node-text" x="320" y="606" text-anchor="middle">
+    <tspan class="strong" x="320">COMMIT · least spare headroom,</tspan>
+    <tspan x="320" dy="28">then tightest gap, same case type, family</tspan>
+  </text>
+
+  <rect class="retry" x="660" y="566" width="440" height="100" rx="16"/>
+  <text class="node-text" x="880" y="606" text-anchor="middle">
+    <tspan x="880">Open a new shelf: tallest case + 50 mm;</tspan>
+    <tspan x="880" dy="28">shallow shelf if the case fits 550 mm</tspan>
+  </text>
+
+  <rect class="tag" x="1070" y="420" width="120" height="28" rx="14"/>
+  <text class="tag-text" x="1130" y="439" fill="#475569">NEXT UNIT</text>
+  <rect class="tag" x="20" y="440" width="110" height="28" rx="14"/>
+  <text class="tag-text" x="75" y="459" fill="#475569">ALL PLACED</text>
+
+  <rect class="step" x="300" y="740" width="600" height="120" rx="14"/>
+  <circle cx="335" cy="800" r="17" fill="#ccfbf1"/>
+  <text x="335" y="805" fill="#0f766e" font-size="15" font-weight="750" text-anchor="middle">3</text>
+  <text class="node-text" x="615" y="778" text-anchor="middle">
+    <tspan x="615">Stack shelves into cabinets (same depth and</tspan>
+    <tspan x="615" dy="27">family first); give each stack the shallowest</tspan>
+    <tspan x="615" dy="27">free cabinet that fits, in cabinet order</tspan>
+  </text>
+
+  <text class="footnote" x="600" y="965" text-anchor="middle">Illustrative path · same packing, reach and lifting rules as the Frequency and Family algorithms; distance to the exit is not used</text>
+</svg>

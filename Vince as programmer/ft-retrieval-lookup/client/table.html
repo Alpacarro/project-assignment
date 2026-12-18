@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Hardware Table</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <a href="index.html"><img src="assets/adi-logo.png" alt="Analog Devices" class="logo" /></a>
+      <h1>FT Hardware Retrieval Lookup</h1>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="search.html">Search</a>
+      <a href="table.html" class="active">Table</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="export.html">Export</a>
+      <a href="analysis.html">Analysis</a>
+    </nav>
+  </header>
+  <div class="toggle-bar">
+    <button id="sidebarToggle" class="icon-btn" title="Show/hide filters" aria-label="Show/hide filters">☰</button>
+  </div>
+  <main class="table-layout">
+    <aside class="sidebar card" id="sidebar">
+      <details class="facet-group" open>
+        <summary>Hardware Type</summary>
+        <div id="facetHwType" class="facet-list"></div>
+      </details>
+      <details class="facet-group" open data-platform-ui>
+        <summary>Platform</summary>
+        <div class="facet-list">
+          <label>
+            <input type="checkbox" value="growth" id="platformGrowth" />
+            <span class="platform-tab platform-growth"></span>Growth
+          </label>
+          <label>
+            <input type="checkbox" value="legacy" id="platformLegacy" />
+            <span class="platform-tab platform-legacy"></span>Legacy
+          </label>
+        </div>
+      </details>
+      <details class="facet-group" open>
+        <summary>Tester</summary>
+        <div id="facetTester" class="facet-list"></div>
+      </details>
+      <details class="facet-group" open>
+        <summary>Status</summary>
+        <div id="facetStat" class="facet-list"></div>
+      </details>
+      <details class="facet-group" open>
+        <summary>Retrieved To</summary>
+        <p class="facet-hint muted">Counts only retrievals sent to these locations and hides hardware with none.</p>
+        <div id="txLocationFilter"></div>
+      </details>
+      <button id="clearFilters">Clear all filters</button>
+    </aside>
+
+    <section class="table-main">
+      <div id="syncProgress" class="sync-progress" hidden>
+        <div class="sync-progress-track">
+          <div id="syncProgressFill" class="sync-progress-fill"></div>
+        </div>
+        <div id="syncProgressText" class="sync-progress-text"></div>
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <input id="quickSearch" type="text" placeholder="Quick search (barcode / name / type / tester)" />
+          <button id="refreshBtn" class="action-btn" title="Refresh retrieval data" aria-label="Refresh">🔄 Refresh</button>
+        </div>
+
+        <table id="hwTable">
+          <thead>
+            <tr>
+              <th>Barcode <button class="col-btn" data-col="barcode" data-kind="text" aria-label="Filter/sort Barcode">▾</button></th>
+              <th>Name <button class="col-btn" data-col="name" data-kind="text" aria-label="Filter/sort Name">▾</button></th>
+              <th>Hardware Type <button class="col-btn" data-col="hwType" data-kind="checklist" aria-label="Filter/sort Hardware Type">▾</button></th>
+              <th>Tester <button class="col-btn" data-col="tester" data-kind="checklist" aria-label="Filter/sort Tester">▾</button></th>
+              <th>Status <button class="col-btn" data-col="stat" data-kind="checklist" aria-label="Filter/sort Status">▾</button></th>
+              <th>Location <button class="col-btn" data-col="location" data-kind="checklist" aria-label="Filter/sort Location">▾</button></th>
+              <th>Last Month <button class="sort-btn" data-metric="lastMonth" aria-label="Sort by Last Month">⇅</button></th>
+              <th>Last Year <button class="sort-btn" data-metric="lastYear" aria-label="Sort by Last Year">⇅</button></th>
+              <th>Last 3 Years <button class="sort-btn" data-metric="last3Years" aria-label="Sort by Last 3 Years">⇅</button></th>
+              <th>Last 5 Years <button class="sort-btn" data-metric="last5Years" aria-label="Sort by Last 5 Years">⇅</button></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+
+        <div class="pagination">
+          <button id="prevPage">Prev</button>
+          <span class="muted" id="pageInfo"></span>
+          <button id="nextPage">Next</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="colPopover" class="col-popover" hidden></div>
+
+  <!-- Hardware Detail Modal -->
+  <div id="detailModal" class="modal" hidden>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="detailTitle"></h2>
+        <button id="closeDetailModal" class="modal-close-btn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="detail-grid" id="detailGrid"></div>
+        <h3>Retrieval transactions (<span id="txCount">0</span>)</h3>
+        <div class="tx-list-container">
+          <ul class="tx-list" id="txList"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/table.js"></script>
+</body>
+</html>

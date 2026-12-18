@@ -1,0 +1,24 @@
+# Secrets
+.env
+.env.local
+
+# Dependencies and build output
+node_modules/
+dist/
+release/
+*.tsbuildinfo
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local data (internal - do not publish)
+data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.csv
+*.sql
+*.xls
+*.xlsx

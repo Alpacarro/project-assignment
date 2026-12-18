@@ -1,0 +1,28 @@
+{
+  "schema": "hwc-layout/1",
+  "name": "Example: static shelving room (48 cabinets)",
+  "room": { "widthMm": 12000, "depthMm": 9000 },
+  "exit": { "xMm": 11000, "yMm": 9000, "widthMm": 1000, "label": "DOOR" },
+  "cabinet": { "widthMm": 1100, "depthMm": 800, "heightMm": 2450, "shelfThicknessMm": 2, "plinthMm": 100 },
+  "naming": { "prefix": "R", "start": 1 },
+  "labels": [{ "text": "CROSS AISLE", "xMm": 10950, "yMm": 4500, "sizeMm": 220 }],
+  "blocks": [
+    {
+      "id": "A",
+      "name": "Static shelving",
+      "type": "static",
+      "rowsRun": "x",
+      "originMm": { "x": 1000, "y": 200 },
+      "cabinetsPerRow": 8,
+      "endPanelMm": 50,
+      "accessEnd": "max",
+      "aislesMm": 1200,
+      "racks": [
+        { "type": "single", "depthMm": 800, "faces": "+", "name": "North wall row" },
+        { "type": "double", "depthMm": 1600, "name": "Island 1" },
+        { "type": "double", "depthMm": 1600, "name": "Island 2" },
+        { "type": "single", "depthMm": 800, "faces": "-", "name": "South wall row" }
+      ]
+    }
+  ]
+}

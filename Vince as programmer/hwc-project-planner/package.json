@@ -1,0 +1,14 @@
+{
+  "name": "hwc-project-planner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multi-project Hardware Control room planner: layout files, per-project parameters, OSHA/NIOSH-safe shelf profiles and frequency/family slotting.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

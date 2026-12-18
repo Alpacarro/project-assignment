@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HWC Project Planner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <a class="btn back" href="./" title="Back to the list of all projects">← All projects</a>
+      <div>
+        <h1 id="projectName">Loading project…</h1>
+        <div class="sub" id="dataStatus">Loading…</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="btnEditProject" title="Name, source cabinets and floor plan layout">Edit project</button>
+      <a class="btn" id="btnLayoutEditor" href="#" target="_blank" title="Move, resize, name and add cabinets and obstacles of this project's room">Edit room layout ↗</a>
+      <button id="btnSettings" title="Operator height, walking speed, picking time and other parameters of this project">Parameters</button>
+      <button id="btnRefreshCases" title="Fetch the newest case matches from WS Hardware Map and recalculate (does not re-read retrieval data)">Refresh matched cases</button>
+      <button id="btnRefresh" title="Re-read Hardware Map + Retrieval Lookup">Refresh data</button>
+      <button id="btnExport" class="primary">Export CSV</button>
+      <button id="btnHelp" class="help-button" title="How to use the planner" aria-label="Help">?</button>
+    </div>
+  </header>
+  <nav class="tabs" id="tabs">
+    <button data-tab="floor" class="active">Floor plan</button>
+    <button data-tab="analysis">Analysis</button>
+    <button data-tab="spare">Spare capacity</button>
+    <button data-tab="algorithms">Algorithms</button>
+    <button data-tab="find">Find item</button>
+    <button data-tab="retrievals">Retrievals</button>
+    <button data-tab="hardware">Hardware list</button>
+    <button data-tab="cases">Hardware cases</button>
+  </nav>
+  <main id="main"><p class="muted pad">Loading data…</p></main>
+  <dialog id="settings"></dialog>
+  <dialog id="projectDlg"></dialog>
+  <dialog id="helpDlg"></dialog>
+  <div class="toast" id="toast" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

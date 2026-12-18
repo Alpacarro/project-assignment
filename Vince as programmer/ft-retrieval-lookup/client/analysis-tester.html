@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Retrieval transactions by tester</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <a href="index.html"><img src="assets/adi-logo.png" alt="Analog Devices" class="logo" /></a>
+      <h1>FT Hardware Retrieval Lookup</h1>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="search.html">Search</a>
+      <a href="table.html">Table</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="export.html">Export</a>
+      <a href="analysis.html" class="active">Analysis</a>
+    </nav>
+  </header>
+  <main>
+    <p><a href="analysis.html" class="back-link">&larr; Back to all analyses</a></p>
+    <div class="card">
+      <div class="analysis-header">
+        <div>
+          <h2>Retrieval transactions by tester</h2>
+          <p class="muted">Retrieval count per tester system for the selected time window, and each tester's share of that window's total.</p>
+        </div>
+        <button id="refreshBtn">Refresh</button>
+      </div>
+      <div class="period-tabs" id="periodTabs">
+        <button data-period="last_month">Last Month</button>
+        <button data-period="last_year">Last Year</button>
+        <button data-period="last_3_years">Last 3 Years</button>
+        <button data-period="last_5_years">Last 5 Years</button>
+        <button data-period="all_time" class="active">Since Earliest Date</button>
+      </div>
+      <p class="muted" id="metaInfo"></p>
+      <div class="period-tabs" id="platformTabs" data-platform-ui>
+        <button data-platform="all" class="active">All testers</button>
+        <button data-platform="growth">Growth platform</button>
+        <button data-platform="legacy">Legacy platform</button>
+      </div>
+      <div class="stat-grid" id="platformSplit" data-platform-ui></div>
+      <div id="syncProgress" class="sync-progress" hidden>
+        <div class="sync-progress-track"><div class="sync-progress-fill" id="syncProgressFill"></div></div>
+        <p class="muted" id="syncProgressText"></p>
+      </div>
+      <div id="chart" class="bar-chart"></div>
+      <details class="zero-testers" id="zeroTesters" hidden>
+        <summary><span class="zero-title"></span><span class="muted zero-hint">hidden from the chart</span></summary>
+        <ul class="zero-list"></ul>
+      </details>
+    </div>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script>window.ANALYSIS_GROUP_KEY = 'tester';</script>
+  <script src="js/analysis-chart.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>All Transactions</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <a href="index.html"><img src="assets/adi-logo.png" alt="Analog Devices" class="logo" /></a>
+      <h1>FT Hardware Retrieval Lookup</h1>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="search.html">Search</a>
+      <a href="table.html">Table</a>
+      <a href="transactions.html" class="active">Transactions</a>
+      <a href="export.html">Export</a>
+      <a href="analysis.html">Analysis</a>
+    </nav>
+  </header>
+
+  <div class="toggle-bar">
+    <button id="sidebarToggle" class="icon-btn" title="Show/hide filters" aria-label="Show/hide filters">☰</button>
+  </div>
+
+  <main class="table-layout">
+    <aside class="sidebar card" id="sidebar">
+      <details class="facet-group" open data-platform-ui>
+        <summary>Platform</summary>
+        <div class="facet-list">
+          <label>
+            <input type="checkbox" value="growth" id="platformGrowth" />
+            <span class="platform-tab platform-growth"></span>Growth
+          </label>
+          <label>
+            <input type="checkbox" value="legacy" id="platformLegacy" />
+            <span class="platform-tab platform-legacy"></span>Legacy
+          </label>
+        </div>
+      </details>
+      <details class="facet-group" open>
+        <summary>Tester</summary>
+        <div id="facetTester" class="facet-list"></div>
+      </details>
+      <details class="facet-group" open>
+        <summary>Transaction Type</summary>
+        <div class="facet-list">
+          <label>
+            <input type="checkbox" value="retrieve" id="typeRetrieve" />
+            Retrieve
+          </label>
+          <label>
+            <input type="checkbox" value="return" id="typeReturn" />
+            Return
+          </label>
+        </div>
+      </details>
+      <details class="facet-group" open>
+        <summary>Location</summary>
+        <p class="facet-hint muted">Retrieve: where the hardware was sent. Return: where it was before coming back.</p>
+        <div id="txLocationFilter"></div>
+      </details>
+      <details class="facet-group" open>
+        <summary>Date Range</summary>
+        <div class="date-range-group">
+          <label>Start Date:</label>
+          <input type="date" id="startDate" />
+          <label>End Date:</label>
+          <input type="date" id="endDate" />
+        </div>
+      </details>
+      <button id="clearFilters">Clear all filters</button>
+    </aside>
+
+    <section class="table-main">
+      <div id="syncProgress" class="sync-progress" hidden>
+        <div class="sync-progress-track">
+          <div id="syncProgressFill" class="sync-progress-fill"></div>
+        </div>
+        <div id="syncProgressText" class="sync-progress-text"></div>
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <span class="muted" id="txInfo">Loading transactions...</span>
+          <button id="refreshBtn" class="action-btn" title="Refresh transaction data" aria-label="Refresh">🔄 Refresh</button>
+        </div>
+
+        <table id="txTable">
+          <thead>
+            <tr>
+              <th class="sortable" data-col="barcode">Barcode</th>
+              <th class="sortable" data-col="name">Name</th>
+              <th class="sortable" data-col="hwType">Hardware Type</th>
+              <th class="sortable" data-col="tester">Tester</th>
+              <th class="sortable" data-col="type">Type</th>
+              <th class="sortable" data-col="location" title="Retrieve: where the hardware was sent. Return: where it was before coming back.">Location</th>
+              <th class="sortable" data-col="timestamp">Timestamp</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+
+        <div class="pagination">
+          <button id="prevPage">Prev</button>
+          <span class="muted" id="pageInfo"></span>
+          <button id="nextPage">Next</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/transactions.js"></script>
+</body>
+</html>

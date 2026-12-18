@@ -1,0 +1,656 @@
+{
+  "schema": "hwc-layout/1",
+  "name": "Room 1 – HWC as it is now: WS1–48 mobile, WS49–64 opposite them, WS65–68 behind J/K/L/O",
+  "room": {
+    "widthMm": 40115,
+    "depthMm": 18185
+  },
+  "exit": {
+    "xMm": 14361,
+    "yMm": 2266,
+    "widthMm": 1200,
+    "label": "WORK DESKS",
+    "inside": true
+  },
+  "cabinet": {
+    "widthMm": 1100,
+    "depthMm": 700,
+    "heightMm": 2400,
+    "shelfThicknessMm": 2,
+    "plinthMm": 100
+  },
+  "naming": {
+    "prefix": "WS",
+    "start": 1
+  },
+  "walkClearanceMm": 150,
+  "walls": [
+    {
+      "xMm": -151,
+      "yMm": 0,
+      "widthMm": 151,
+      "depthMm": 18185
+    },
+    {
+      "xMm": -151,
+      "yMm": 18185,
+      "widthMm": 20218,
+      "depthMm": 151
+    },
+    {
+      "xMm": 0,
+      "yMm": 3368,
+      "widthMm": 16735,
+      "depthMm": 121
+    },
+    {
+      "xMm": 18261,
+      "yMm": 3368,
+      "widthMm": 1593,
+      "depthMm": 121
+    },
+    {
+      "xMm": 19854,
+      "yMm": 3368,
+      "widthMm": 213,
+      "depthMm": 14817
+    },
+    {
+      "xMm": 19854,
+      "yMm": 0,
+      "widthMm": 213,
+      "depthMm": 654
+    },
+    {
+      "xMm": 22732,
+      "yMm": 0,
+      "widthMm": 17383,
+      "depthMm": 3536
+    },
+    {
+      "xMm": 20067,
+      "yMm": 7348,
+      "widthMm": 20048,
+      "depthMm": 10837
+    }
+  ],
+  "labels": [
+    {
+      "text": "CURRENT HWC ROOM",
+      "xMm": 8806,
+      "yMm": 15104,
+      "sizeMm": 420
+    },
+    {
+      "text": "DESK ZONE / WALKWAY",
+      "xMm": 5483,
+      "yMm": 1661,
+      "sizeMm": 320
+    },
+    {
+      "text": "WALKWAY",
+      "xMm": 21478,
+      "yMm": 4021,
+      "sizeMm": 320
+    },
+    {
+      "text": "MOBILE CABINETS WS1–48 · WALKWAY",
+      "xMm": 31528,
+      "yMm": 4188,
+      "sizeMm": 320
+    },
+    {
+      "text": "HCR / CORRIDOR – NOT PART OF THIS SPACE",
+      "xMm": 31424,
+      "yMm": 1768,
+      "sizeMm": 380
+    },
+    {
+      "text": "ROOM BELOW (PALLET RACKS) – NOT PLANNED",
+      "xMm": 30091,
+      "yMm": 12767,
+      "sizeMm": 420
+    }
+  ],
+  "blocks": [
+    {
+      "id": "WS-MOBILE",
+      "name": "Mobile cabinets WS1–48",
+      "type": "mobile",
+      "rowsRun": "y",
+      "originMm": {
+        "x": 20878,
+        "y": 5033
+      },
+      "cabinetsPerRow": 2,
+      "cabinetWidthMm": 1100,
+      "endPanelMm": 0,
+      "accessEnd": "min",
+      "openAisleMm": 1426,
+      "closedGapMm": 21,
+      "parkedAisle": 2,
+      "naming": {
+        "prefix": "WS",
+        "start": 1
+      },
+      "racks": [
+        {
+          "type": "single",
+          "depthMm": 700,
+          "faces": "+",
+          "name": "Carriage 1 (WS1–WS2)"
+        },
+        {
+          "type": "single",
+          "depthMm": 700,
+          "faces": "-",
+          "name": "Carriage 2 (WS3–WS4)"
+        },
+        {
+          "type": "single",
+          "depthMm": 700,
+          "faces": "+",
+          "name": "Carriage 3 (WS5–WS6)"
+        },
+        {
+          "type": "single",
+          "depthMm": 700,
+          "faces": "-",
+          "name": "Carriage 4 (WS7–WS8)"
+        },
+        {
+          "type": "single",
+          "depthMm": 700,
+          "faces": "+",
+          "name": "Carriage 5 (WS9–WS10)"
+        },
+        {
+          "type": "single",
+          "depthMm": 700,
+          "faces": "-",
+          "name": "Carriage 6 (WS11–WS12)"
+        },
+        {
+          "type": "single",
+          "depthMm": 700,
+          "faces": "+",
+          "name": "Carriage 7 (WS13–WS14)"
+        },
+        {
+          "type": "single",
+          "depthMm": 700,
+          "faces": "-",
+          "name": "Carriage 8 (WS15–WS16)"
+        },
+        {
+          "type": "single",
+          "depthMm": 700,
+          "faces": "+",
+          "name": "Carriage 9 (WS17–WS18)"
+        },
+        {
+          "type": "single",
+          "depthMm": 700,
+          "faces": "-",
+          "name": "Carriage 10 (WS19–WS20)"
+        },
+        {
+          "type": "single",
+          "depthMm": 700,
+          "faces": "+",
+          "name": "Carriage 11 (WS21–WS22)"
+        },
+        {
+          "type": "single",
+          "depthMm": 700,
+          "faces": "-",
+          "name": "Carriage 12 (WS23–WS24)"
+        },
+        {
+          "type": "single",
+          "depthMm": 700,
+          "faces": "+",
+          "name": "Carriage 13 (WS25–WS26)"
+        },
+        {
+          "type": "single",
+          "depthMm": 700,
+          "faces": "-",
+          "name": "Carriage 14 (WS27–WS28)"
+        },
+        {
+          "type": "single",
+          "depthMm": 700,
+          "faces": "+",
+          "name": "Carriage 15 (WS29–WS30)"
+        },
+        {
+          "type": "single",
+          "depthMm": 700,
+          "faces": "-",
+          "name": "Carriage 16 (WS31–WS32)"
+        },
+        {
+          "type": "single",
+          "depthMm": 700,
+          "faces": "+",
+          "name": "Carriage 17 (WS33–WS34)"
+        },
+        {
+          "type": "single",
+          "depthMm": 700,
+          "faces": "-",
+          "name": "Carriage 18 (WS35–WS36)"
+        },
+        {
+          "type": "single",
+          "depthMm": 700,
+          "faces": "+",
+          "name": "Carriage 19 (WS37–WS38)"
+        },
+        {
+          "type": "single",
+          "depthMm": 700,
+          "faces": "-",
+          "name": "Carriage 20 (WS39–WS40)"
+        },
+        {
+          "type": "single",
+          "depthMm": 700,
+          "faces": "+",
+          "name": "Carriage 21 (WS41–WS42)"
+        },
+        {
+          "type": "single",
+          "depthMm": 700,
+          "faces": "-",
+          "name": "Carriage 22 (WS43–WS44)"
+        },
+        {
+          "type": "single",
+          "depthMm": 700,
+          "faces": "+",
+          "name": "Carriage 23 (WS45–WS46)"
+        },
+        {
+          "type": "single",
+          "depthMm": 700,
+          "faces": "-",
+          "name": "Carriage 24 (WS47–WS48)"
+        }
+      ]
+    }
+  ],
+  "placed": [
+    {
+      "id": "trace-001",
+      "category": "obstacle",
+      "name": "Pillar",
+      "type": "",
+      "xMm": 9336,
+      "yMm": 109,
+      "sizeXMm": 509,
+      "sizeYMm": 509,
+      "heightMm": null,
+      "face": "auto",
+      "notes": "Structural pillar; traced from PDF, 51 × 51 cm"
+    },
+    {
+      "id": "trace-002",
+      "category": "obstacle",
+      "name": "Pillar",
+      "type": "",
+      "xMm": 19537,
+      "yMm": 109,
+      "sizeXMm": 509,
+      "sizeYMm": 509,
+      "heightMm": null,
+      "face": "auto",
+      "notes": "Structural pillar; traced from PDF, 51 × 51 cm"
+    },
+    {
+      "id": "trace-020a",
+      "category": "cabinet",
+      "name": "WS52",
+      "type": "Existing WS shelf (WS49–64, WS69–74)",
+      "xMm": 25273,
+      "yMm": 3536,
+      "sizeXMm": 847,
+      "sizeYMm": 500,
+      "heightMm": 1500,
+      "face": "S",
+      "notes": "Existing WS shelf: table size 1640 × 500 × 1500 mm (used for the space KPIs); drawn 847 mm wide so all 16 fit in one row on this wall."
+    },
+    {
+      "id": "trace-020b",
+      "category": "cabinet",
+      "name": "WS51",
+      "type": "Existing WS shelf (WS49–64, WS69–74)",
+      "xMm": 24426,
+      "yMm": 3536,
+      "sizeXMm": 847,
+      "sizeYMm": 500,
+      "heightMm": 1500,
+      "face": "S",
+      "notes": "Existing WS shelf: table size 1640 × 500 × 1500 mm (used for the space KPIs); drawn 847 mm wide so all 16 fit in one row on this wall."
+    },
+    {
+      "id": "trace-021a",
+      "category": "cabinet",
+      "name": "WS50",
+      "type": "Existing WS shelf (WS49–64, WS69–74)",
+      "xMm": 23579,
+      "yMm": 3536,
+      "sizeXMm": 847,
+      "sizeYMm": 500,
+      "heightMm": 1500,
+      "face": "S",
+      "notes": "Existing WS shelf: table size 1640 × 500 × 1500 mm (used for the space KPIs); drawn 847 mm wide so all 16 fit in one row on this wall."
+    },
+    {
+      "id": "trace-021b",
+      "category": "cabinet",
+      "name": "WS49",
+      "type": "Existing WS shelf (WS49–64, WS69–74)",
+      "xMm": 22732,
+      "yMm": 3536,
+      "sizeXMm": 847,
+      "sizeYMm": 500,
+      "heightMm": 1500,
+      "face": "S",
+      "notes": "Existing WS shelf: table size 1640 × 500 × 1500 mm (used for the space KPIs); drawn 847 mm wide so all 16 fit in one row on this wall."
+    },
+    {
+      "id": "trace-022",
+      "category": "cabinet",
+      "name": "J",
+      "type": "Existing J, K, L, O",
+      "xMm": 7649,
+      "yMm": 2672,
+      "sizeXMm": 1150,
+      "sizeYMm": 700,
+      "heightMm": 2080,
+      "face": "auto",
+      "notes": "Footprint from the current-room map; height from the existing-cabinet table (1150 × 700 × 2080 mm). Furniture / equipment; traced from PDF, 116 × 72 cm"
+    },
+    {
+      "id": "trace-023",
+      "category": "cabinet",
+      "name": "K",
+      "type": "Existing J, K, L, O",
+      "xMm": 8810,
+      "yMm": 2672,
+      "sizeXMm": 1150,
+      "sizeYMm": 700,
+      "heightMm": 2080,
+      "face": "auto",
+      "notes": "Footprint from the current-room map; height from the existing-cabinet table (1150 × 700 × 2080 mm). Furniture / equipment; traced from PDF, 116 × 72 cm"
+    },
+    {
+      "id": "trace-024",
+      "category": "cabinet",
+      "name": "L",
+      "type": "Existing J, K, L, O",
+      "xMm": 9975,
+      "yMm": 2672,
+      "sizeXMm": 1150,
+      "sizeYMm": 700,
+      "heightMm": 2080,
+      "face": "auto",
+      "notes": "Footprint from the current-room map; height from the existing-cabinet table (1150 × 700 × 2080 mm). Furniture / equipment; traced from PDF, 116 × 72 cm"
+    },
+    {
+      "id": "trace-025",
+      "category": "cabinet",
+      "name": "O",
+      "type": "Existing J, K, L, O",
+      "xMm": 11136,
+      "yMm": 2672,
+      "sizeXMm": 1150,
+      "sizeYMm": 700,
+      "heightMm": 2080,
+      "face": "auto",
+      "notes": "Footprint from the current-room map; height from the existing-cabinet table (1150 × 700 × 2080 mm). Furniture / equipment; traced from PDF, 116 × 72 cm"
+    },
+    {
+      "id": "trace-036a",
+      "category": "cabinet",
+      "name": "WS53",
+      "type": "Existing WS shelf (WS49–64, WS69–74)",
+      "xMm": 26120,
+      "yMm": 3536,
+      "sizeXMm": 847,
+      "sizeYMm": 500,
+      "heightMm": 1500,
+      "face": "S",
+      "notes": "Existing WS shelf: table size 1640 × 500 × 1500 mm (used for the space KPIs); drawn 847 mm wide so all 16 fit in one row on this wall."
+    },
+    {
+      "id": "trace-036b",
+      "category": "cabinet",
+      "name": "WS54",
+      "type": "Existing WS shelf (WS49–64, WS69–74)",
+      "xMm": 26967,
+      "yMm": 3536,
+      "sizeXMm": 847,
+      "sizeYMm": 500,
+      "heightMm": 1500,
+      "face": "S",
+      "notes": "Existing WS shelf: table size 1640 × 500 × 1500 mm (used for the space KPIs); drawn 847 mm wide so all 16 fit in one row on this wall."
+    },
+    {
+      "id": "trace-086",
+      "category": "obstacle",
+      "name": "Pillar",
+      "type": "",
+      "xMm": 9336,
+      "yMm": 10308,
+      "sizeXMm": 509,
+      "sizeYMm": 509,
+      "heightMm": null,
+      "face": "auto",
+      "notes": "Structural pillar; traced from PDF, 51 × 51 cm"
+    },
+    {
+      "id": "trace-092",
+      "category": "obstacle",
+      "name": "Pillar",
+      "type": "",
+      "xMm": 19535,
+      "yMm": 10308,
+      "sizeXMm": 511,
+      "sizeYMm": 509,
+      "heightMm": null,
+      "face": "auto",
+      "notes": "Structural pillar; traced from PDF, 51 × 51 cm"
+    },
+    {
+      "id": "trace-105",
+      "category": "cabinet",
+      "name": "WS68",
+      "type": "Existing WS65–68",
+      "xMm": 11178,
+      "yMm": 3489,
+      "sizeXMm": 1210,
+      "sizeYMm": 750,
+      "heightMm": 2400,
+      "face": "S",
+      "notes": "Footprint from the current-room map; height from the existing-cabinet table (1210 × 750 × 2400 mm). WS shelf (as labelled on drawing); traced from PDF, 76 × 123 cm"
+    },
+    {
+      "id": "trace-106",
+      "category": "cabinet",
+      "name": "WS67",
+      "type": "Existing WS65–68",
+      "xMm": 9968,
+      "yMm": 3489,
+      "sizeXMm": 1210,
+      "sizeYMm": 750,
+      "heightMm": 2400,
+      "face": "S",
+      "notes": "Footprint from the current-room map; height from the existing-cabinet table (1210 × 750 × 2400 mm). WS shelf (as labelled on drawing); traced from PDF, 76 × 123 cm"
+    },
+    {
+      "id": "trace-119",
+      "category": "cabinet",
+      "name": "WS66",
+      "type": "Existing WS65–68",
+      "xMm": 8758,
+      "yMm": 3489,
+      "sizeXMm": 1210,
+      "sizeYMm": 750,
+      "heightMm": 2400,
+      "face": "S",
+      "notes": "Footprint from the current-room map; height from the existing-cabinet table (1210 × 750 × 2400 mm). WS shelf (as labelled on drawing); traced from PDF, 76 × 123 cm"
+    },
+    {
+      "id": "trace-120a",
+      "category": "cabinet",
+      "name": "WS61",
+      "type": "Existing WS shelf (WS49–64, WS69–74)",
+      "xMm": 32896,
+      "yMm": 3536,
+      "sizeXMm": 847,
+      "sizeYMm": 500,
+      "heightMm": 1500,
+      "face": "S",
+      "notes": "Existing WS shelf: table size 1640 × 500 × 1500 mm (used for the space KPIs); drawn 847 mm wide so all 16 fit in one row on this wall."
+    },
+    {
+      "id": "trace-120b",
+      "category": "cabinet",
+      "name": "WS62",
+      "type": "Existing WS shelf (WS49–64, WS69–74)",
+      "xMm": 33743,
+      "yMm": 3536,
+      "sizeXMm": 847,
+      "sizeYMm": 500,
+      "heightMm": 1500,
+      "face": "S",
+      "notes": "Existing WS shelf: table size 1640 × 500 × 1500 mm (used for the space KPIs); drawn 847 mm wide so all 16 fit in one row on this wall."
+    },
+    {
+      "id": "trace-121a",
+      "category": "cabinet",
+      "name": "WS63",
+      "type": "Existing WS shelf (WS49–64, WS69–74)",
+      "xMm": 34590,
+      "yMm": 3536,
+      "sizeXMm": 847,
+      "sizeYMm": 500,
+      "heightMm": 1500,
+      "face": "S",
+      "notes": "Existing WS shelf: table size 1640 × 500 × 1500 mm (used for the space KPIs); drawn 847 mm wide so all 16 fit in one row on this wall."
+    },
+    {
+      "id": "trace-121b",
+      "category": "cabinet",
+      "name": "WS64",
+      "type": "Existing WS shelf (WS49–64, WS69–74)",
+      "xMm": 35437,
+      "yMm": 3536,
+      "sizeXMm": 847,
+      "sizeYMm": 500,
+      "heightMm": 1500,
+      "face": "S",
+      "notes": "Existing WS shelf: table size 1640 × 500 × 1500 mm (used for the space KPIs); drawn 847 mm wide so all 16 fit in one row on this wall."
+    },
+    {
+      "id": "trace-131",
+      "category": "cabinet",
+      "name": "WS65",
+      "type": "Existing WS65–68",
+      "xMm": 7548,
+      "yMm": 3489,
+      "sizeXMm": 1210,
+      "sizeYMm": 750,
+      "heightMm": 2400,
+      "face": "S",
+      "notes": "Footprint from the current-room map; height from the existing-cabinet table (1210 × 750 × 2400 mm). WS shelf (as labelled on drawing); traced from PDF, 76 × 123 cm"
+    },
+    {
+      "id": "trace-133a",
+      "category": "cabinet",
+      "name": "WS59",
+      "type": "Existing WS shelf (WS49–64, WS69–74)",
+      "xMm": 31202,
+      "yMm": 3536,
+      "sizeXMm": 847,
+      "sizeYMm": 500,
+      "heightMm": 1500,
+      "face": "S",
+      "notes": "Existing WS shelf: table size 1640 × 500 × 1500 mm (used for the space KPIs); drawn 847 mm wide so all 16 fit in one row on this wall."
+    },
+    {
+      "id": "trace-133b",
+      "category": "cabinet",
+      "name": "WS60",
+      "type": "Existing WS shelf (WS49–64, WS69–74)",
+      "xMm": 32049,
+      "yMm": 3536,
+      "sizeXMm": 847,
+      "sizeYMm": 500,
+      "heightMm": 1500,
+      "face": "S",
+      "notes": "Existing WS shelf: table size 1640 × 500 × 1500 mm (used for the space KPIs); drawn 847 mm wide so all 16 fit in one row on this wall."
+    },
+    {
+      "id": "trace-148a",
+      "category": "cabinet",
+      "name": "WS57",
+      "type": "Existing WS shelf (WS49–64, WS69–74)",
+      "xMm": 29508,
+      "yMm": 3536,
+      "sizeXMm": 847,
+      "sizeYMm": 500,
+      "heightMm": 1500,
+      "face": "S",
+      "notes": "Existing WS shelf: table size 1640 × 500 × 1500 mm (used for the space KPIs); drawn 847 mm wide so all 16 fit in one row on this wall."
+    },
+    {
+      "id": "trace-148b",
+      "category": "cabinet",
+      "name": "WS58",
+      "type": "Existing WS shelf (WS49–64, WS69–74)",
+      "xMm": 30355,
+      "yMm": 3536,
+      "sizeXMm": 847,
+      "sizeYMm": 500,
+      "heightMm": 1500,
+      "face": "S",
+      "notes": "Existing WS shelf: table size 1640 × 500 × 1500 mm (used for the space KPIs); drawn 847 mm wide so all 16 fit in one row on this wall."
+    },
+    {
+      "id": "trace-149a",
+      "category": "cabinet",
+      "name": "WS55",
+      "type": "Existing WS shelf (WS49–64, WS69–74)",
+      "xMm": 27814,
+      "yMm": 3536,
+      "sizeXMm": 847,
+      "sizeYMm": 500,
+      "heightMm": 1500,
+      "face": "S",
+      "notes": "Existing WS shelf: table size 1640 × 500 × 1500 mm (used for the space KPIs); drawn 847 mm wide so all 16 fit in one row on this wall."
+    },
+    {
+      "id": "trace-149b",
+      "category": "cabinet",
+      "name": "WS56",
+      "type": "Existing WS shelf (WS49–64, WS69–74)",
+      "xMm": 28661,
+      "yMm": 3536,
+      "sizeXMm": 847,
+      "sizeYMm": 500,
+      "heightMm": 1500,
+      "face": "S",
+      "notes": "Existing WS shelf: table size 1640 × 500 × 1500 mm (used for the space KPIs); drawn 847 mm wide so all 16 fit in one row on this wall."
+    }
+  ],
+  "source": {
+    "currentRoom": "current-room-map-recovered-2026-11-25.json (current-room mapping, includes WS73/WS74 moved to the west wall)",
+    "straightRoom": "HWC layout.pdf, aligned onto B1L1_WW50-Model.pdf by feature matching (111 inliers); 1 drawing px = 15.10 mm. The 22 units drawn packed together with a handwheel each are modelled as single-sided mobile carriages (one cabinet deep, two cabinets long, the same outline as WS1–48), facing each other in pairs; the two ~1.4 m gaps are the open aisles of two mobile blocks.",
+    "note": "Dimensions are scaled from drawings and must be verified on site.",
+    "asIs": "HWC cabinets as they stand now. Current room: J, K, L, O at their mapped positions in the desk zone; WS65–68 on the other side of the partition wall directly behind J, K, L, O, opening into the current room. Straight-cabinet room: WS1–48 in the mobile cabinets (24 carriages of 2 cabinets of 1100 × 700 × 2400 mm (table size), one mobile block; the open aisle is parked between carriages 3 and 4 (WS5–WS8), the retrieval-weighted median aisle; WS1 at the walkway end, numbered west to east) and WS49–64 in one row along the wall opposite them (from the corner of the HCR wall eastwards, opening onto the walkway). Cabinets use the supplied sizes (J/K/L/O 1150 × 700 × 2080, WS65–68 1210 × 750 × 2400, WS1–48 1100 × 700 × 2400); WS49–64 use 500 mm depth and 1500 mm height but keep the drawn 847 mm width, because 16 × 1640 mm does not fit the 17.4 m wall. WS69–74 are not in the room yet. Other departments’ cabinets, desks and furniture are removed; walls and pillars stay."
+  }
+}

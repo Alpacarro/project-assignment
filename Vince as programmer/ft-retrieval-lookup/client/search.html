@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Search Hardware</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <a href="index.html"><img src="assets/adi-logo.png" alt="Analog Devices" class="logo" /></a>
+      <h1>FT Hardware Retrieval Lookup</h1>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="search.html" class="active">Search</a>
+      <a href="table.html">Table</a>
+      <a href="transactions.html">Transactions</a>
+      <a href="export.html">Export</a>
+      <a href="analysis.html">Analysis</a>
+    </nav>
+  </header>
+  <main>
+    <div class="card">
+      <div class="search-bar">
+        <input id="searchInput" type="text" placeholder="Search by barcode, name, hardware type, or tester..." />
+        <button id="searchBtn">Search</button>
+      </div>
+      <p class="muted">Results are limited to Thailand hardware with WS_FT of FT.</p>
+    </div>
+
+    <div class="card" id="resultsCard" style="display:none;">
+      <table id="resultsTable">
+        <thead>
+          <tr>
+            <th>Barcode</th>
+            <th>Name</th>
+            <th>Hardware Type</th>
+            <th>Tester</th>
+            <th>Status</th>
+            <th>Location</th>
+            <th>Last Month</th>
+            <th>Last Year</th>
+            <th>Last 3 Years</th>
+            <th>Last 5 Years</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="card" id="detailPanel">
+      <h2 id="detailTitle"></h2>
+      <div class="detail-grid" id="detailGrid"></div>
+      <h3>Retrieval transactions (<span id="txCount">0</span>)</h3>
+      <ul class="tx-list" id="txList"></ul>
+    </div>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>

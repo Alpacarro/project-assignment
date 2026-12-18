@@ -1,0 +1,199 @@
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import {
+  FolderOpen,
+  Plus,
+  Boxes,
+  Ruler,
+  Clock,
+  Route,
+  ChevronRight,
+} from "lucide-react";
+
+export default function App() {
+  const [selectedAction, setSelectedAction] = useState("My Project");
+
+  const projectExamples = [
+    "Design room dimension",
+    "Set mobile cabinet layout",
+    "Define cabinet moving time",
+    "Place hardware on shelf",
+    "Run retrieval simulation",
+  ];
+
+  return (
+    <div className="min-h-screen bg-[#10241b] text-[#fff7df] overflow-hidden">
+      <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_20%_20%,#f6d27a_0,transparent_24%),radial-gradient(circle_at_80%_30%,#7fcf8a_0,transparent_22%),radial-gradient(circle_at_50%_90%,#58a96b_0,transparent_26%)]" />
+
+      <main className="relative z-10 min-h-screen p-4 sm:p-8 flex items-center justify-center">
+        <motion.section
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          className="w-full max-w-6xl grid lg:grid-cols-[1.1fr_0.9fr] gap-6"
+        >
+          {/* Left main panel */}
+          <div className="rounded-[2rem] border-4 border-[#6b4423] bg-[#2f5d3a] shadow-2xl p-5 sm:p-8">
+            <div className="rounded-[1.5rem] bg-[#183423] border-2 border-[#d2a65a] p-5 sm:p-8">
+              <div className="flex items-center gap-3 mb-5">
+                <div className="w-12 h-12 rounded-2xl bg-[#e0b05e] text-[#183423] flex items-center justify-center shadow-lg">
+                  <Boxes size={28} />
+                </div>
+
+                <div>
+                  <p className="uppercase tracking-[0.25em] text-xs text-[#e0b05e]">
+                    Simulation Program
+                  </p>
+                  <h1 className="text-3xl sm:text-5xl font-black leading-tight">
+                    Hardware Inventory
+                  </h1>
+                </div>
+              </div>
+
+              <p className="text-[#e8ddbd] text-base sm:text-lg max-w-2xl leading-relaxed mb-8">
+                Build the storage room layout, define mobile cabinet behavior,
+                place hardware by shelf level, then simulate retrieval time and
+                travel distance.
+              </p>
+
+              <div className="grid sm:grid-cols-2 gap-4 mb-8">
+                {/* My Project button */}
+                <motion.button
+                  whileHover={{ scale: 1.02, y: -2 }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={() => setSelectedAction("My Project")}
+                  className={`group rounded-3xl p-6 text-left border-4 shadow-xl transition ${
+                    selectedAction === "My Project"
+                      ? "bg-[#f6d27a] text-[#183423] border-[#fff1b8]"
+                      : "bg-[#4f8a4f] text-[#fff7df] border-[#255232] hover:bg-[#62a15f]"
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <FolderOpen size={38} />
+                    <ChevronRight className="opacity-70 group-hover:translate-x-1 transition" />
+                  </div>
+
+                  <h2 className="text-2xl font-black mt-5 mb-2">
+                    My Project
+                  </h2>
+
+                  <p className="text-sm leading-relaxed opacity-90">
+                    Continue, open, or manage your inventory simulation
+                    projects.
+                  </p>
+                </motion.button>
+
+                {/* Add Element button */}
+                <motion.button
+                  whileHover={{ scale: 1.02, y: -2 }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={() => setSelectedAction("Add Element")}
+                  className={`group rounded-3xl p-6 text-left border-4 shadow-xl transition ${
+                    selectedAction === "Add Element"
+                      ? "bg-[#f6d27a] text-[#183423] border-[#fff1b8]"
+                      : "bg-[#4f8a4f] text-[#fff7df] border-[#255232] hover:bg-[#62a15f]"
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <Plus size={40} />
+                    <ChevronRight className="opacity-70 group-hover:translate-x-1 transition" />
+                  </div>
+
+                  <h2 className="text-2xl font-black mt-5 mb-2">
+                    Add Element
+                  </h2>
+
+                  <p className="text-sm leading-relaxed opacity-90">
+                    Add room, cabinet, drawer, ladder point, hardware, or
+                    handler node.
+                  </p>
+                </motion.button>
+              </div>
+
+              <div className="rounded-3xl bg-[#10241b] border border-[#d2a65a]/50 p-4">
+                <p className="text-sm text-[#e0b05e] font-bold mb-3">
+                  Current selected action
+                </p>
+
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="px-4 py-2 rounded-full bg-[#e0b05e] text-[#183423] font-black">
+                    {selectedAction}
+                  </span>
+
+                  <span className="text-[#e8ddbd] text-sm">
+                    This first version only prepares the launch screen and main
+                    navigation flow.
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right information panel */}
+          <aside className="rounded-[2rem] border-4 border-[#6b4423] bg-[#f1c678] text-[#183423] shadow-2xl p-5 sm:p-7">
+            <div className="rounded-[1.5rem] bg-[#fff7df] border-2 border-[#6b4423] p-5 h-full">
+              <h3 className="text-2xl font-black mb-2">
+                Planned Simulation Parameters
+              </h3>
+
+              <p className="text-sm text-[#5d4a2d] mb-5">
+                These are the key values the program should eventually calculate
+                or let you configure.
+              </p>
+
+              <div className="grid gap-3 mb-6">
+                <InfoCard
+                  icon={<Clock size={22} />}
+                  title="Experimented Time"
+                  text="Total retrieval time including walking, cabinet movement, ladder use, and picking hardware."
+                />
+
+                <InfoCard
+                  icon={<Route size={22} />}
+                  title="Travel Distance"
+                  text="Distance traveled by the handler node from start point to target hardware and back."
+                />
+
+                <InfoCard
+                  icon={<Ruler size={22} />}
+                  title="Room and Cabinet Dimensions"
+                  text="Room size, aisle width, cabinet count, shelf height, and drawer capacity."
+                />
+              </div>
+
+              <div className="rounded-2xl bg-[#e9f3d5] border-2 border-[#9ab36b] p-4">
+                <p className="font-black mb-3">Next pages after this</p>
+
+                <ol className="space-y-2 text-sm">
+                  {projectExamples.map((item, index) => (
+                    <li key={item} className="flex gap-2">
+                      <span className="font-black text-[#4f8a4f]">
+                        {index + 1}.
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </aside>
+        </motion.section>
+      </main>
+    </div>
+  );
+}
+
+function InfoCard({ icon, title, text }) {
+  return (
+    <div className="rounded-2xl border-2 border-[#d2a65a] bg-[#fff1b8] p-4 flex gap-3 items-start shadow-sm">
+      <div className="shrink-0 w-10 h-10 rounded-xl bg-[#2f5d3a] text-[#fff7df] flex items-center justify-center">
+        {icon}
+      </div>
+
+      <div>
+        <p className="font-black">{title}</p>
+        <p className="text-sm text-[#5d4a2d] leading-relaxed">{text}</p>
+      </div>
+    </div>
+  );
+}

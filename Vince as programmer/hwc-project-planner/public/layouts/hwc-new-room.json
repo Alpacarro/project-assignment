@@ -1,0 +1,54 @@
+{
+  "schema": "hwc-layout/1",
+  "name": "New HWC room (mobile shelving, 80 cabinets)",
+  "room": { "widthMm": 9500, "depthMm": 10336 },
+  "exit": { "xMm": 9500, "yMm": 5168, "widthMm": 1200, "label": "EXIT" },
+  "cabinet": { "widthMm": 1100, "depthMm": 800, "heightMm": 2450, "shelfThicknessMm": 2, "plinthMm": 100 },
+  "naming": { "prefix": "WS", "start": 1 },
+  "walls": [{ "xMm": -160, "yMm": 0, "widthMm": 160, "depthMm": 10336 }],
+  "labels": [{ "text": "CENTRE AISLE · 1300", "xMm": 3350, "yMm": 5238, "sizeMm": 190 }],
+  "blocks": [
+    {
+      "id": "N",
+      "name": "North block",
+      "type": "mobile",
+      "rowsRun": "y",
+      "originMm": { "x": 60, "y": 48 },
+      "cabinetsPerRow": 4,
+      "endPanelMm": 35,
+      "accessEnd": "max",
+      "openAisleMm": 1020,
+      "closedGapMm": 203.75,
+      "parkedAisle": 4,
+      "racks": [
+        { "type": "single", "depthMm": 550, "faces": "+", "fixed": true, "name": "West fixed row" },
+        { "type": "double", "depthMm": 1610, "name": "Carriage 1" },
+        { "type": "double", "depthMm": 1610, "name": "Carriage 2" },
+        { "type": "double", "depthMm": 1610, "name": "Carriage 3" },
+        { "type": "double", "depthMm": 1610, "name": "Carriage 4" },
+        { "type": "single", "depthMm": 550, "faces": "-", "fixed": true, "name": "East fixed row" }
+      ]
+    },
+    {
+      "id": "S",
+      "name": "South block",
+      "type": "mobile",
+      "rowsRun": "y",
+      "originMm": { "x": 60, "y": 5818 },
+      "cabinetsPerRow": 4,
+      "endPanelMm": 35,
+      "accessEnd": "min",
+      "openAisleMm": 1020,
+      "closedGapMm": 203.75,
+      "parkedAisle": 4,
+      "racks": [
+        { "type": "single", "depthMm": 550, "faces": "+", "fixed": true, "name": "West fixed row" },
+        { "type": "double", "depthMm": 1610, "name": "Carriage 1" },
+        { "type": "double", "depthMm": 1610, "name": "Carriage 2" },
+        { "type": "double", "depthMm": 1610, "name": "Carriage 3" },
+        { "type": "double", "depthMm": 1610, "name": "Carriage 4" },
+        { "type": "single", "depthMm": 550, "faces": "-", "fixed": true, "name": "East fixed row" }
+      ]
+    }
+  ]
+}
